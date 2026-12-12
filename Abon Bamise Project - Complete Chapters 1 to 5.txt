@@ -1,0 +1,170 @@
+TITLE OF PROJECT:
+
+A Web-Based Food Ordering System with Isolation Forest Fraud Detection Using Blockchain and Smart Contract Technology
+
+NAME: ABON BAMISE EBENEZER
+
+MATRIC NUMBER: KDU/FAPS/22/063
+
+DEPARTMENT OF COMPUTER SCIENCE
+
+SCHOOL NAME: Koladaisi University Ibadan
+Supervisor: Mr. Olagunju Solomon
+
+Level: 400L
+
+
+
+CHAPTER ONE
+INTRODUCTION
+
+1.1 Background of the Study
+
+The emergence of digital technologies has transformed service delivery across almost every sector of the economy, ranging from education and entertainment to transportation and financial services. One of the sectors that has experienced the greatest digital disruption is the food and hospitality industry. Traditionally, customers relied on physically visiting restaurants, making phone calls, or manually placing orders through intermediaries. These approaches were often slow, inefficient, prone to miscommunication, and incapable of meeting the rising expectations of modern consumers who now demand convenience, speed, and accuracy (Laudon & Traver, 2021).
+
+With the growth of the internet and the availability of affordable computing devices, online food ordering systems have become increasingly popular. These systems allow customers to browse menus, customize their orders, make payments digitally, and track their order progress in real time (Sharma & Singh, 2020). Restaurants also benefit by reducing manual errors, lowering operational stress on staff, and streamlining inventory and order management. However, most existing food-ordering platforms still rely on centralized payment systems, such as debit cards, bank transfers, and third-party payment processors like Paystack, Stripe, PayPal, or Flutterwave (Rahman et al., 2020).
+
+Centralized financial systems create various limitations. They involve intermediaries, which increases transaction costs; they store sensitive user data in a single location, which makes them vulnerable to cyberattacks; and they are prone to delays during high traffic or network congestion (Kshetri, 2017). Moreover, centralized digital payment records can be manipulated or erased if the database is compromised, raising trust concerns and contributing to financial fraud (Nwokoye et al., 2022).
+
+Blockchain technology, introduced through Bitcoin by Satoshi Nakamoto (2008), has emerged as a solution to many of these challenges. Blockchain is a decentralized, tamper-proof ledger system capable of securely recording transactions without relying on a central administrator. It guarantees transparency, immutability, distributed verification, and cryptographic protection of data (Crosby et al., 2016). These features make blockchain an ideal technology for enhancing digital payment security in food ordering systems. Payments conducted on blockchain can be independently verified, cannot be altered by any unauthorized party, and do not require intermediaries.
+
+Smart contracts, first proposed by Nick Szabo (1996) and practically implemented on the Ethereum platform by Buterin (2014), further extend blockchain capabilities by enabling self-executing agreements with predefined rules encoded on-chain. In the context of food ordering, smart contracts can be used to create escrow mechanisms where customer payments are held securely until the restaurant confirms delivery, with automatic refunds if an order is cancelled.
+
+While blockchain and smart contracts provide robust security for payment transactions, they do not address all forms of fraud that can occur in an online food ordering system. Fraudulent activities such as fake account creation, bulk ordering from stolen identities, payment card testing, abnormal ordering patterns, and account takeovers can still occur before or during the order placement process. These behavioral fraud patterns are difficult to detect using cryptographic methods alone because they involve legitimate-looking transactions initiated by malicious actors. Machine learning, specifically unsupervised anomaly detection techniques, has emerged as a complementary approach to identify such fraudulent behavior. The Isolation Forest algorithm is a particularly effective unsupervised learning method for anomaly detection that isolates outliers by randomly partitioning data points using decision trees. Unlike supervised methods that require labeled fraud data, Isolation Forest can detect previously unseen fraud patterns by identifying data points that deviate significantly from normal behavior (Liu et al., 2008). In the context of food ordering, Isolation Forest can analyze features such as order frequency, payment amount deviations, IP geolocation mismatches, and time-based ordering patterns to flag potentially fraudulent transactions for review.
+
+The BlockBite system, developed as part of this project, is a web-based food ordering platform that integrates blockchain escrow smart contracts for payment processing combined with an Isolation Forest-based fraud detection module for identifying anomalous ordering behavior. The system is deployed across multiple EVM-compatible networks: Sepolia testnet (for testing), Base mainnet (for native ETH payments), and BNB Smart Chain (for USDT token payments). The frontend is built with vanilla JavaScript, HTML5, and CSS3, while the backend leverages Firebase for authentication, real-time data storage, and cloud services. Smart contracts are written in Solidity, compiled with Hardhat, and secured using OpenZeppelin libraries. The fraud detection module processes order data through an Isolation Forest model trained on historical order patterns to detect anomalies in real-time.
+
+This project therefore aims to design and implement a Web-Based Food Ordering System with Isolation Forest Fraud Detection Using Blockchain and Smart Contract Technology that improves security through a dual-layer approach — blockchain escrow for transactional integrity and machine learning anomaly detection for behavioral fraud prevention — while enhancing transparency and strengthening user trust in online transactions within a practical platform for academic exploration and innovation.
+
+1.2 Statement of the Problem
+
+Existing studies on online food ordering systems show that while these platforms improve convenience and operational efficiency, they still depend largely on centralized payment infrastructures. Literature reveals recurring challenges such as vulnerability to fraud, data manipulation, delayed transaction confirmation, high transaction charges due to intermediaries, and lack of transparency in payment verification. These weaknesses reduce user trust and expose both customers and vendors to financial risks.
+
+Specific problems identified in existing systems include:
+1. Third-party dependency: Centralized payment gateways (Paystack, Stripe, PayPal) act as intermediaries, introducing single points of failure and additional transaction fees.
+2. Data vulnerability: Sensitive financial and personal data stored in centralized databases are attractive targets for cyberattacks and data breaches.
+3. Lack of transparency: Customers cannot independently verify that their payments have been properly recorded and processed.
+4. No automated escrow: Traditional systems lack built-in mechanisms to hold payments in trust until order delivery is confirmed.
+5. Limited refund automation: Dispute resolution and refund processes are manual, slow, and often biased against customers.
+6. Undetected behavioral fraud: Blockchain technology secures transactions but cannot detect fraudulent user behavior such as fake account creation, bulk ordering from compromised accounts, payment pattern anomalies, account takeovers, or other forms of manipulation that occur before or during order placement. These behavioral fraud patterns operate outside the scope of transaction-level security and require intelligent anomaly detection to identify and flag suspicious activities in real-time.
+
+Recent research highlights blockchain technology as a secure alternative to centralized payment systems. Blockchain offers decentralization, immutability, transparency, and cryptographic security, which collectively address many of the payment-related issues identified in traditional food ordering platforms. Smart contracts further automate transaction verification, ensuring that payments are confirmed before services are rendered. However, these technologies do not address behavioral fraud that occurs at the application layer.
+
+Furthermore, while machine learning-based fraud detection has been explored in financial systems and e-commerce, there is limited research on integrating unsupervised anomaly detection algorithms like Isolation Forest with blockchain-based food ordering platforms. Most existing fraud detection studies focus on credit card transactions or banking systems rather than the unique patterns found in food ordering environments.
+
+Therefore, the core problem addressed by this study is the lack of a comprehensive security framework that combines secure transaction processing with intelligent behavioral fraud detection in existing food ordering systems. This project seeks to bridge this gap by integrating blockchain technology with an Isolation Forest anomaly detection module into a web-based food ordering platform to enhance payment security, detect fraudulent behavior, and strengthen overall system trust.
+
+1.3 Aims and Objectives
+
+1.3.1 Aim
+
+The aim of this project is to design and implement a web-based food ordering platform integrated with blockchain escrow smart contracts and Isolation Forest fraud detection to ensure secure, transparent, and automated payment processing while detecting and preventing anomalous fraudulent behavior in real-time.
+
+1.3.2 Objectives
+
+The specific objectives of this project are to:
+
+1. Design and develop a responsive web-based food ordering interface with user authentication, menu browsing, cart management, and order tracking.
+2. Implement Solidity-based escrow smart contracts that hold customer payments until restaurant delivery confirmation, with automatic refunds on cancellation.
+3. Deploy smart contracts on multiple EVM-compatible networks (Sepolia testnet, Base mainnet, BNB Smart Chain) to support both native currency (ETH) and ERC-20 token (USDT) payments.
+4. Integrate Isolation Forest algorithm to detect anomalous ordering patterns and flag potentially fraudulent transactions in real-time by analyzing features such as order frequency, payment amount deviations, IP geolocation mismatches, and time-based behavioral patterns.
+5. Integrate MetaMask wallet connectivity for seamless blockchain interaction from the frontend using ethers.js.
+6. Implement a comprehensive admin dashboard for menu management, order processing, user management, treasury operations, system configuration, and fraud alert review.
+7. Evaluate the system performance, reliability, and security using appropriate testing and validation techniques.
+
+1.4 Justification of the Study
+
+This project is justified by the urgent need to improve the security and transparency of digital payments in food ordering systems. With cybercrime and financial fraud on the rise, traditional centralized payment systems are no longer sufficiently secure. Blockchain provides a decentralized, tamper-proof infrastructure that can significantly reduce fraud and eliminate unauthorized data manipulation (Tapscott & Tapscott, 2018).
+
+The escrow mechanism implemented in this project addresses a critical gap in existing food ordering platforms. By holding payments in a smart contract until delivery is confirmed, the system protects both customers (from non-delivery) and vendors (from chargebacks), creating a trustless environment where neither party needs to rely on the goodwill of the other.
+
+The addition of Isolation Forest fraud detection creates a comprehensive security architecture that addresses fraud at both the transaction layer and the behavioral layer. While blockchain escrow ensures that payments are handled securely, the Isolation Forest module monitors user behavior patterns to detect anomalies such as a single account placing an abnormally high number of orders within a short time window, payments originating from geographic locations inconsistent with the delivery address, or orders placed at unusual hours that deviate from a user's established pattern. This dual-layer approach means that even if a malicious actor gains access to a legitimate account, the system can detect anomalous behavior and flag the transaction before funds are released from escrow. The combination of blockchain security with machine learning anomaly detection creates a defense-in-depth strategy that is significantly more robust than either technology alone.
+
+For educational institutions, this project offers students hands-on experience in modern technologies such as blockchain, cryptography, smart contracts, machine learning, anomaly detection, web development, and cloud services. It bridges the gap between theory and practice, preparing students for careers in technology, software engineering, cybersecurity, and data science. The system can also serve as a prototype for campus cafeterias and other small-scale vendors interested in implementing digital ordering with blockchain payments and intelligent fraud monitoring.
+
+Furthermore, the multi-chain architecture demonstrates the practical considerations of deploying decentralized applications across different networks, each with its own trade-offs in terms of gas fees, transaction speed, and user familiarity, while the fraud detection module showcases the application of unsupervised machine learning in a real-world food ordering context.
+
+1.5 Scope of the Work
+
+This project focuses on designing and developing a functional web-based food ordering system integrated with blockchain escrow payment verification and Isolation Forest-based fraud detection. The work covers:
+
+a. Responsive web interface development for food browsing, cart management, and checkout
+b. User authentication and registration using Firebase Auth with email/password and MetaMask wallet login
+c. Menu management system with categories, search, filtering, and sorting
+d. Two Solidity escrow smart contracts: FoodOrder (native ETH) and FoodOrderToken (ERC-20/USDT)
+e. Multi-chain deployment on Sepolia testnet, Base mainnet, and BNB Smart Chain
+f. MetaMask wallet integration for blockchain transaction signing
+g. Fraud Detection Module: Implementation of Isolation Forest algorithm for detecting anomalous order patterns, unusual user behavior, and potential fraudulent activities based on features including order frequency, payment amount deviations, IP geolocation mismatches, and time-based ordering patterns
+h. Admin dashboard with nine sections: overview, menu management, orders, transactions, users, reports, treasury, settings, announcements, and fraud alert review panel
+i. Real-time order status updates using Firestore listeners
+j. Notification system with browser push notifications and in-app inbox
+k. Referral system with discount codes
+l. Order chat system with AI-powered assistant bot
+m. User profile management with saved addresses and avatar upload
+n. Progressive Web App (PWA) support with offline caching
+
+The project does not aim to develop a large-scale blockchain network or a production-grade machine learning infrastructure but instead focuses on a lightweight implementation suitable for academic use, demonstrating the integration of blockchain payment security with unsupervised anomaly detection in a food ordering context.
+
+1.6 Limitations
+
+The limitations of the project include:
+
+a. The primary blockchain testing is conducted on Sepolia testnet rather than production networks, though contracts are deployable on Base and BSC mainnets.
+b. Transaction confirmation speed depends on blockchain network conditions, which may introduce delays compared to traditional payment systems.
+c. The system requires internet connectivity and a compatible web browser with MetaMask extension installed.
+d. Cryptocurrency price volatility is partially addressed through live price feeds (Coingecko API) but not fully hedged.
+e. Payment reversal disputes are limited due to blockchain immutability once transactions are confirmed.
+f. The system assumes users have basic familiarity with cryptocurrency wallets, which may present a learning curve for first-time users.
+g. Gas fees on mainnet networks (Base, BSC) must be paid in native tokens (ETH, BNB), adding operational complexity.
+h. Isolation Forest may produce false positives, flagging legitimate orders as suspicious and requiring human review of flagged transactions, which introduces additional operational overhead for administrators.
+i. The fraud detection model's accuracy depends on the quality and quantity of historical order data available for training, limiting its effectiveness during initial deployment before sufficient behavioral patterns have been established.
+
+1.7 Significance of the Project
+
+This project contributes significantly to academic research and practical innovation in the following ways:
+
+1. Academic Contribution: It demonstrates the practical integration of blockchain escrow smart contracts and Isolation Forest anomaly detection into a complete web application, providing a reference implementation for students and researchers interested in decentralized e-commerce systems and machine learning-based fraud prevention.
+
+2. Dual-Layer Security Architecture: The combination of blockchain escrow for transactional security with Isolation Forest-based behavioral fraud detection creates a comprehensive security framework that addresses fraud at both the payment level and the user behavior level, a novel approach not commonly found in existing food ordering platforms.
+
+3. Security Enhancement: The escrow mechanism eliminates the risk of fraudulent orders and payment disputes by ensuring funds are only released upon confirmed delivery, while the Isolation Forest module proactively identifies suspicious behavioral patterns before fraudulent orders are fully processed.
+
+4. Multi-Chain Architecture: The system demonstrates how a single application can operate across multiple blockchain networks, supporting different payment methods (native ETH, USDT tokens) while maintaining a unified user experience.
+
+5. Practical Prototype: The system can be adapted for real-world deployment by campus cafeterias, small restaurants, and food vendors who wish to accept cryptocurrency payments with built-in consumer protection and intelligent fraud monitoring.
+
+6. Technology Demonstration: The project showcases the integration of multiple modern technologies: Solidity smart contracts, Hardhat development framework, OpenZeppelin security libraries, ethers.js blockchain interaction, Firebase cloud services, vanilla JavaScript frontend development, and Isolation Forest unsupervised machine learning for anomaly detection.
+
+1.8 Project Layout
+
+This project is organized into five chapters for clarity and systematic presentation of the research work.
+
+a. Chapter One presents the introduction, which includes the background of the study, statement of the problem, aims and objectives, justification, scope, limitations, significance, project layout, and glossary of terms.
+b. Chapter Two reviews related literature on online food ordering systems, blockchain technology, smart contracts, machine learning-based fraud detection, and the Isolation Forest algorithm, highlighting existing solutions and identifying research gaps.
+c. Chapter Three discusses the system methodology, including system architecture, design diagrams, tools and technologies, the Isolation Forest model design, and the development approach used in building the application.
+d. Chapter Four covers system implementation, testing, and results, showing how the system was developed, how the fraud detection module was trained and integrated, and evaluating system performance through test scenarios.
+e. Chapter Five presents the summary, conclusion, and recommendations for future improvements.
+
+1.9 Glossary of Terms
+
+a. Anomaly Detection: The identification of data points, events, or observations that deviate significantly from the majority of the data, often indicating potential fraud or system irregularities.
+b. Blockchain: A decentralized digital ledger used to record transactions securely and transparently across multiple computers in a network.
+c. Smart Contract: A self-executing program stored on a blockchain that automatically enforces predefined rules and conditions without intermediary involvement.
+d. Escrow: A financial arrangement where a third party (in this case, a smart contract) holds and regulates payment until specific conditions are fulfilled.
+e. Solidity: An object-oriented programming language used for writing smart contracts on the Ethereum Virtual Machine (EVM).
+f. Ethereum Virtual Machine (EVM): The runtime environment for executing smart contracts on Ethereum and compatible blockchain networks.
+g. MetaMask: A cryptocurrency wallet and browser extension that enables users to interact with decentralized applications (dApps).
+h. ethers.js: A JavaScript library for interacting with Ethereum-based blockchains, used to send transactions and call smart contract functions.
+i. Hardhat: A development environment for compiling, deploying, testing, and debugging Ethereum smart contracts.
+j. Isolation Forest: An unsupervised machine learning algorithm for anomaly detection that isolates outliers by randomly partitioning data points using decision trees, capable of detecting anomalous patterns without requiring labeled training data.
+k. ERC-20: A technical standard for fungible tokens on the Ethereum blockchain, defining a common interface for token contracts.
+l. Firebase: A Google cloud platform providing authentication, real-time databases, storage, and hosting services for web and mobile applications.
+m. Firestore: A cloud-based NoSQL document database provided by Firebase, used in this project for storing user data, orders, and menu items.
+n. Gas Fee: The cost required to perform operations or execute smart contracts on a blockchain network, paid in the network's native cryptocurrency.
+o. Immutability: The property of blockchain data that prevents it from being altered or deleted once recorded and confirmed.
+p. Decentralization: The distribution of control and data across multiple nodes rather than relying on a single central authority.
+q. Sepolia: An Ethereum testnet used for testing smart contracts without incurring real transaction costs.
+r. Base: A Layer 2 blockchain network built on Ethereum, offering fast and low-cost transactions.
+s. BNB Smart Chain (BSC): A blockchain network compatible with EVM, known for low transaction fees and fast confirmation times.
+t. Progressive Web App (PWA): A web application that uses modern web capabilities to deliver an app-like experience, including offline access and push notifications.
+u. OpenZeppelin: A library of reusable, audited, and secure smart contract components for Ethereum development.

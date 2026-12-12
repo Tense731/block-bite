@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockBite — Blockchain Food Ordering</title>
+  <meta name="theme-color" content="#ff6b35" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+    <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="cart.html">Cart <span class="cart-badge" id="cartBadge">0</span></a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li id="navAuth"><a href="login.html" class="btn btn-primary btn-sm">Login</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i data-lucide="shield-check" class="icon-sm"></i>
+        Secured by Blockchain
+      </div>
+      <h1>Order Food. <span class="gradient-text">Pay with Crypto.</span> No Middleman.</h1>
+      <p>BlockBite is a decentralized food ordering platform powered by smart contracts, secure payments on Ethereum, and IPFS storage.</p>
+      <form id="heroSearchForm" class="hero-search">
+        <i data-lucide="search" class="icon-sm search-icon"></i>
+        <input type="text" id="heroSearchInput" placeholder="Search meals..." />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <div class="hero-cta">
+        <a href="menu.html" class="btn btn-primary"><i data-lucide="utensils" class="icon-sm"></i> Browse Menu</a>
+        <a href="register.html" class="btn btn-secondary"><i data-lucide="user-plus" class="icon-sm"></i> Create Account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="section-head">
+      <h2><i data-lucide="grid-3x3" style="color:var(--primary);"></i> Browse by Category</h2>
+      <p>Find your favorite meals, fast.</p>
+    </div>
+    <div class="category-grid" id="categoryGrid" style="max-width:1200px;margin:0 auto;"></div>
+  </section>
+
+  <section class="features" style="background:var(--bg);">
+    <div class="section-head">
+      <h2><i data-lucide="flame" style="color:var(--primary);"></i> Popular Meals</h2>
+      <p>Customer favorites you don't want to miss.</p>
+    </div>
+    <div class="menu-grid" id="popularMeals" style="max-width:1200px;margin:0 auto;"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="menu.html" class="btn btn-secondary"><i data-lucide="arrow-right" class="icon-sm"></i> View Full Menu</a>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-wrapper">
+      <div class="stat-block">
+        <div class="stat-icon"><i data-lucide="package" class="icon-lg"></i></div>
+        <div class="stat-num" id="statOrdersAllTime" data-target="0">0</div>
+        <div class="stat-desc">Orders Delivered</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-icon"><i data-lucide="calendar-check" class="icon-lg"></i></div>
+        <div class="stat-num" id="statOrdersToday" data-target="0">0</div>
+        <div class="stat-desc">Orders Today</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-icon"><i data-lucide="users" class="icon-lg"></i></div>
+        <div class="stat-num" id="statHappyCustomers" data-target="0">0</div>
+        <div class="stat-desc">Happy Customers</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-icon"><i data-lucide="link-2" class="icon-lg"></i></div>
+        <div class="stat-num" id="statOnChainTx" data-target="0">0</div>
+        <div class="stat-desc">On-Chain Transactions</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" style="background:var(--bg);">
+    <div class="section-head">
+      <h2><i data-lucide="sparkles" style="color:var(--primary);"></i> Why BlockBite?</h2>
+      <p>Built for transparency, security, and speed.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="link-2" class="icon-xl"></i></div>
+        <h3>Blockchain Payments</h3>
+        <p>All transactions settled on Ethereum — verifiable, immutable, no chargebacks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="file-check" class="icon-xl"></i></div>
+        <h3>Smart Contracts</h3>
+        <p>Payments automatically release when your order is confirmed — no manual approvals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="hard-drive" class="icon-xl"></i></div>
+        <h3>IPFS Storage</h3>
+        <p>Food images and receipts stored on decentralized storage — tamper-proof and always available.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="wallet" class="icon-xl"></i></div>
+        <h3>Wallet Login</h3>
+        <p>Connect MetaMask to authenticate — no passwords to steal, no data to leak.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" style="background:var(--bg-alt);">
+    <div class="section-head">
+      <h2><i data-lucide="arrow-right-circle" style="color:var(--primary);"></i> How It Works</h2>
+      <p>From craving to checkout in four steps.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="step-num">1</div>
+        <h3>Browse &amp; Add to Cart</h3>
+        <p>Pick your meals from our menu.</p>
+      </div>
+      <div class="feature-card">
+        <div class="step-num">2</div>
+        <h3>Connect Your Wallet</h3>
+        <p>Link MetaMask to authorize payment.</p>
+      </div>
+      <div class="feature-card">
+        <div class="step-num">3</div>
+        <h3>Smart Contract Confirms</h3>
+        <p>Payment verified on-chain automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="step-num">4</div>
+        <h3>Receive Your Order</h3>
+        <p>Track status in real time until delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" style="background:var(--bg);">
+    <div class="section-head">
+      <h2><i data-lucide="star" style="color:var(--primary);"></i> What Our Customers Say</h2>
+      <p>Real reviews from real people.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"Paid for my jollof with crypto and got it in 25 minutes. The transaction hash receipt is such a cool touch."</p>
+        <div class="testimonial-author">
+          <div class="avatar">A</div>
+          <div><strong>Amaka O.</strong><div class="role">Lagos, Nigeria</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"No card needed, no personal info, just my wallet. This is how food delivery should work in 2026."</p>
+        <div class="testimonial-author">
+          <div class="avatar">C</div>
+          <div><strong>Chinedu A.</strong><div class="role">Abuja, Nigeria</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"The smart contract auto-refunded me when my order was cancelled. No calls, no waiting — just instant."</p>
+        <div class="testimonial-author">
+          <div class="avatar">T</div>
+          <div><strong>Tunde B.</strong><div class="role">Port Harcourt</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-card">
+      <h2>Ready to taste the future?</h2>
+      <p>Create your account, connect your wallet, and order in minutes.</p>
+      <div class="hero-cta">
+        <a href="register.html" class="btn btn-primary"><i data-lucide="user-plus" class="icon-sm"></i> Get Started</a>
+        <a href="menu.html" class="btn btn-secondary"><i data-lucide="utensils" class="icon-sm"></i> Browse Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+        <p class="footer-tagline">Decentralized food ordering powered by blockchain. Pay with crypto, eat with confidence — no middlemen, no surprises.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="X (Twitter)"><i data-lucide="message-circle" class="icon-sm"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="camera" class="icon-sm"></i></a>
+          <a href="#" aria-label="GitHub"><i data-lucide="code" class="icon-sm"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="users" class="icon-sm"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div class="footer-col">
+        <h4>Powered By</h4>
+        <div class="footer-tech">
+          <span><i data-lucide="link-2" class="icon-sm"></i> Ethereum</span>
+          <span><i data-lucide="file-signature" class="icon-sm"></i> Solidity</span>
+          <span><i data-lucide="globe" class="icon-sm"></i> IPFS</span>
+          <span><i data-lucide="flame" class="icon-sm"></i> Firebase</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <strong>BlockBite</strong> — A Final Year Project in Blockchain & Smart Contract Technology</p>
+      <p class="footer-made">Made with <i data-lucide="heart" class="icon-xs"></i> for decentralized food ordering</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+      <script>var PROXY_BASE=location.hostname==="localhost"||location.hostname==="127.0.0.1"?"https://block-bite.netlify.app/.netlify/functions/auth-proxy":"/.netlify/functions/auth-proxy";function proxyUrl(url){if(typeof url==="string"&&url.indexOf("identitytoolkit.googleapis.com")!==-1)return PROXY_BASE+"/"+url.split("/accounts:")[1].split("?")[0];return url}var __origFetch=window.fetch;window.fetch=function(url,opts){return __origFetch.call(this,proxyUrl(url),opts)};var __origOpen=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){if(arguments.length>=2)arguments[1]=proxyUrl(arguments[1]);return __origOpen.apply(this,arguments)}</script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/networks.js"></script>
+  <script src="js/web3.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

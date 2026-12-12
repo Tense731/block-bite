@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="400" fill="url(#g)"/>
+  <rect width="500" height="400" fill="url(#glow)"/>
+  <g transform="translate(250 170)" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+    <path d="M-25,-40 L25,-40 L10,30 L-10,30 Z"/><circle cx="0" cy="-45" r="18"/><circle cx="-10" cy="-55" r="10"/><circle cx="12" cy="-52" r="9"/>
+  </g>
+  <text x="250" y="300" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700" fill="white">Vanilla Ice Cream</text>
+</svg>

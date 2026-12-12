@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — BlockBite</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite <span style="font-size:0.75rem;color:var(--text-muted);margin-left:0.5rem;">Admin</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li id="navAuth"><a href="#" id="logoutLink" class="btn btn-secondary btn-sm">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h4>Dashboard</h4>
+      <ul class="sidebar-nav">
+        <li><a data-section="overview" class="active"><i data-lucide="layout-dashboard" class="icon-sm"></i> Overview</a></li>
+        <li><a data-section="menu"><i data-lucide="utensils" class="icon-sm"></i> Manage Menu</a></li>
+        <li><a data-section="orders"><i data-lucide="package" class="icon-sm"></i> Orders</a></li>
+        <li><a data-section="transactions"><i data-lucide="link-2" class="icon-sm"></i> Transactions</a></li>
+        <li><a data-section="users"><i data-lucide="users" class="icon-sm"></i> Users</a></li>
+        <li><a data-section="reports"><i data-lucide="bar-chart-3" class="icon-sm"></i> Reports</a></li>
+        <li><a data-section="treasury"><i data-lucide="wallet" class="icon-sm"></i> Treasury</a></li>
+        <li><a data-section="settings"><i data-lucide="settings" class="icon-sm"></i> Settings</a></li>
+        <li><a data-section="fraud"><i data-lucide="shield-alert" class="icon-sm"></i> Fraud Detection</a></li>
+        <li><a data-section="announcements"><i data-lucide="megaphone" class="icon-sm"></i> Announcements</a></li>
+      </ul>
+    </aside>
+
+    <main class="admin-main">
+      <div id="adminDiagnostic" class="admin-diagnostic" style="display:none;background:rgba(255,71,87,0.15);border:1px solid var(--danger);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
+        <h3 style="color:var(--danger);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;"><i data-lucide="alert-triangle" class="icon-md"></i> Connection / Data Status</h3>
+        <div id="diagContent" style="font-family:monospace;font-size:0.85rem;line-height:1.6;color:var(--text);"></div>
+      </div>
+
+      <section id="section-overview" class="admin-panel">
+        <h1 class="page-title">Overview</h1>
+        <p class="page-subtitle">Welcome back, Admin.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value" id="statOrders">0</div><div class="stat-change">+12% this week</div></div>
+          <div class="stat-card"><div class="stat-label">Revenue (NGN)</div><div class="stat-value" id="statRevenue">&#8358;0</div><div class="stat-change">+8.5% this week</div></div>
+          <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value" id="statUsers">0</div><div class="stat-change" id="statUsersChange">-</div></div>
+          <div class="stat-card"><div class="stat-label">On-chain Tx</div><div class="stat-value" id="statTx">0</div><div class="stat-change">All confirmed</div></div>
+        </div>
+        <div class="admin-section">
+          <h3>Recent Orders</h3>
+          <table class="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrdersTable"></tbody></table>
+        </div>
+      </section>
+
+      <section id="section-menu" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Manage Menu</h1>
+        <p class="page-subtitle">Add, edit, or remove food items.</p>
+        <div class="admin-section">
+          <h3>Menu Items <button id="addItemBtn" class="btn btn-primary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add Item</button></h3>
+          <table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="menuTable"></tbody></table>
+        </div>
+      </section>
+
+      <section id="section-orders" class="admin-panel" style="display:none;">
+        <h1 class="page-title">All Orders</h1>
+        <p class="page-subtitle">Update status, refund customers, track delivery.</p>
+        <div class="admin-section">
+          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
+            <input id="ordersSearch" type="text" class="form-control" placeholder="Search by order id, customer, tx hash, on-chain id..." style="flex:1;" />
+            <select id="ordersStatusFilter" class="form-control" style="max-width:180px;">
+              <option value="">All statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <table class="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTable"></tbody></table>
+        </div>
+      </section>
+
+      <section id="section-transactions" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Blockchain Transactions</h1>
+        <p class="page-subtitle">All payments recorded on-chain.</p>
+        <div class="admin-section">
+          <table class="data-table"><thead><tr><th>Tx Hash</th><th>Order ID</th><th>Amount</th><th>Network</th><th>Status</th></tr></thead><tbody id="txTable"></tbody></table>
+        </div>
+      </section>
+
+      <section id="section-users" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Users</h1>
+        <p class="page-subtitle">Registered users and their order history.</p>
+        <div class="admin-section">
+          <input id="usersSearch" type="text" class="form-control" placeholder="Search by name, email, phone, or wallet..." style="margin-bottom:0.75rem;" />
+          <table class="data-table"><thead><tr><th>Name</th><th>Contact</th><th>Wallet</th><th>Role</th><th>Joined</th><th>Orders</th><th>Spent (NGN)</th><th>Actions</th></tr></thead><tbody id="usersTable"></tbody></table>
+        </div>
+      </section>
+
+      <section id="section-reports" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Reports</h1>
+        <p class="page-subtitle">Sales trends and best-selling items across all chains.</p>
+        <div class="admin-section">
+          <h3>Revenue — last 30 days</h3>
+          <div style="position:relative;height:280px;margin-top:1rem;"><canvas id="salesChart"></canvas></div>
+        </div>
+        <div class="admin-section">
+          <h3>Top-selling items</h3>
+          <table class="data-table"><thead><tr><th>#</th><th>Item</th><th>Units sold</th><th>Revenue (NGN)</th><th>Share</th></tr></thead><tbody id="topItemsTable"></tbody></table>
+        </div>
+      </section>
+
+      <section id="section-treasury" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Treasury</h1>
+        <p class="page-subtitle">Connect your owner wallet, see balances, and move released funds to another address.</p>
+        <div class="admin-section">
+          <h3>Connect on chain</h3>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+            <button class="btn btn-secondary" data-treasury-net="sepolia">Sepolia (Test)</button>
+            <button class="btn btn-secondary" data-treasury-net="bsc">BSC (USDT)</button>
+            <button class="btn btn-secondary" data-treasury-net="base">Base (ETH)</button>
+          </div>
+          <p id="treasuryConnState" style="margin-top:0.75rem;color:var(--text-muted);font-size:0.9rem;">Not connected. Pick a chain above.</p>
+        </div>
+        <div class="admin-section" id="treasuryBalancesWrap" style="display:none;">
+          <h3>Balances</h3>
+          <table class="data-table"><thead><tr><th>What</th><th>Amount</th><th>Address</th></tr></thead><tbody id="treasuryBalances"></tbody></table>
+        </div>
+        <div class="admin-section" id="treasurySendWrap" style="display:none;">
+          <h3>Send funds</h3>
+          <div class="form-group"><label>Asset</label><select id="treasuryAsset" class="form-control"></select></div>
+          <div class="form-group"><label>Recipient address</label><input id="treasuryTo" type="text" class="form-control" placeholder="0x..." /></div>
+          <div class="form-group">
+            <label>Amount</label>
+            <div style="display:flex;gap:0.5rem;">
+              <input id="treasuryAmount" type="text" class="form-control" placeholder="0.0" style="flex:1;" />
+              <button id="treasuryMaxBtn" class="btn btn-secondary" type="button">MAX</button>
+            </div>
+          </div>
+          <button id="treasurySendBtn" class="btn btn-primary"><i data-lucide="send" class="icon-sm"></i> Send</button>
+          <p id="treasurySendResult" style="margin-top:0.75rem;font-size:0.9rem;"></p>
+        </div>
+      </section>
+
+      <section id="section-settings" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Pricing knobs that take effect on the next checkout (across all customers).</p>
+        <div class="admin-section">
+          <h3>Pricing & delivery</h3>
+          <div class="form-group"><label>Delivery fee (&#8358;)</label><input id="settingDeliveryFee" type="number" min="0" step="50" class="form-control" /><small style="color:var(--text-muted);">Added to every order subtotal at checkout.</small></div>
+          <div class="form-group"><label>NGN per USD</label><input id="settingNgnUsd" type="number" min="1" step="10" class="form-control" /><small style="color:var(--text-muted);">Used to convert NGN totals to USDT on BSC. USDT = 1 USD.</small></div>
+          <div class="form-group"><label>Restaurant name</label><input id="settingRestaurantName" type="text" class="form-control" placeholder="BlockBite" /><small style="color:var(--text-muted);">Shown on the receipt and in WhatsApp messages.</small></div>
+          <div class="form-group"><label>WhatsApp support number</label><input id="settingWhatsapp" type="tel" class="form-control" placeholder="+2347000000000" /><small style="color:var(--text-muted);">When set, a floating WhatsApp button appears on every customer page. Leave blank to hide it.</small></div>
+          <div class="form-group"><label>Referral discount (&#8358;)</label><input id="settingReferralDiscount" type="number" min="0" step="50" class="form-control" /><small style="color:var(--text-muted);">Discount applied when a customer enters a referral code at checkout.</small></div>
+          <button id="settingsSaveBtn" class="btn btn-primary"><i data-lucide="save" class="icon-sm"></i> Save settings</button>
+          <p id="settingsSaveResult" style="margin-top:0.75rem;font-size:0.9rem;"></p>
+        </div>
+      </section>
+
+      <section id="section-fraud" class="admin-panel fraud-section" style="display:none;">
+        <h1 class="page-title"><i data-lucide="shield-alert" class="icon-md" style="color:var(--danger);"></i> Fraud Detection</h1>
+        <p class="page-subtitle">Orders flagged by the <strong>Isolation Forest</strong> anomaly detector. Review and take action.</p>
+        <div id="fraudAlertBanner" class="fraud-alert-banner" style="display:none;">
+          <div class="fraud-alert-banner-icon"><i data-lucide="bell-ring"></i></div>
+          <div class="fraud-alert-banner-body">
+            <div class="fraud-alert-banner-title" id="fraudAlertTitle">New Fraud Detected</div>
+            <div class="fraud-alert-banner-desc" id="fraudAlertDesc"></div>
+          </div>
+          <button class="fraud-alert-banner-dismiss" id="fraudAlertDismiss" title="Dismiss"><i data-lucide="x"></i></button>
+        </div>
+        <div class="admin-section fraud-simulator-section">
+          <h3><i data-lucide="flask-conical" class="icon-sm"></i> Fake Payment Test Simulator</h3>
+          <p class="fraud-simulator-desc">Tweak the order parameters below to see how the Isolation Forest scores them in real time.</p>
+          <div class="fraud-test-score" id="fraudTestScoreWrap">
+            <div class="fraud-test-score-label">ANOMALY SCORE</div>
+            <div class="fraud-test-score-value" id="fraudTestScore">0.000</div>
+            <div class="fraud-test-bar-wrap"><div class="fraud-test-bar" id="fraudTestBar" style="width:0%;"></div></div>
+            <div class="fraud-test-label" id="fraudTestLabel">--</div>
+            <div class="fraud-training-info"><span>Training: <strong id="fraudTrainingSource" style="color:var(--accent);">loading...</strong></span></div>
+          </div>
+          <div class="fraud-sliders" id="fraudSliders">
+            <div class="fraud-slider-row"><label>Order total (1&ndash;200)</label><input type="range" id="ftTotal" min="1" max="200" value="30" /><span id="ftTotalVal">30</span></div>
+            <div class="fraud-slider-row"><label>Items (1&ndash;20)</label><input type="range" id="ftItems" min="1" max="20" value="3" /><span id="ftItemsVal">3</span></div>
+            <div class="fraud-slider-row"><label>Max qty of any item (1&ndash;20)</label><input type="range" id="ftMaxQty" min="1" max="20" value="2" /><span id="ftMaxQtyVal">2</span></div>
+            <div class="fraud-slider-row"><label>New user?</label><input type="range" id="ftNewUser" min="0" max="1" value="0" /><span id="ftNewUserVal">No</span></div>
+            <div class="fraud-slider-row"><label>Referral applied</label><input type="range" id="ftReferral" min="0" max="1" value="0" /><span id="ftReferralVal">No</span></div>
+            <div class="fraud-slider-row"><label>Realistic phone?</label><input type="range" id="ftRealisticPhone" min="0" max="1" value="1" /><span id="ftRealisticPhoneVal">Yes</span></div>
+            <div class="fraud-slider-row"><label>Notes provided</label><input type="range" id="ftNotesProvided" min="0" max="1" value="1" /><span id="ftNotesProvidedVal">Yes</span></div>
+            <div class="fraud-slider-row"><label>Detailed address?</label><input type="range" id="ftAddrDetailed" min="0" max="1" value="1" /><span id="ftAddrDetailedVal">Yes</span></div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap;">
+            <button id="ftPresetNormal" class="btn btn-secondary btn-sm">Normal Order</button>
+            <button id="ftPresetSuspicious" class="btn btn-secondary btn-sm">Suspicious Order</button>
+            <button id="ftPresetExtreme" class="btn btn-danger btn-sm">Extreme Anomaly</button>
+          </div>
+          <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--text-muted);">Sliders above feed into the same Isolation Forest model used at checkout. Score = anomaly probability.</p>
+        </div>
+        <div class="admin-section">
+          <h3>Fraud Analysis <span id="faStatusBreakdown"></span></h3>
+          <div class="fraud-stats" id="fraudStats">
+            <div class="fraud-stat"><div class="fraud-stat-value" id="faTotal">0</div><div class="fraud-stat-label">Total flagged</div></div>
+            <div class="fraud-stat"><div class="fraud-stat-value" id="faVerified">0</div><div class="fraud-stat-label">Identity verified</div></div>
+            <div class="fraud-stat"><div class="fraud-stat-value" id="faCancelled">0</div><div class="fraud-stat-label">Cancelled</div></div>
+            <div class="fraud-stat"><div class="fraud-stat-value" id="faThreshold">0.50</div><div class="fraud-stat-label">Threshold <button id="fraudRefreshBtn" class="btn btn-secondary btn-sm" style="margin-left:0.5rem;"><i data-lucide="refresh-cw" class="icon-xs"></i> Retrain</button></div></div>
+          </div>
+          <p id="fraudEmpty" class="fraud-empty">No flagged orders yet.</p>
+          <div class="fraud-two-col">
+            <div><h4>Score trend (last 30)</h4><div style="height:200px;"><canvas id="faTrendChart"></canvas></div></div>
+            <div><h4>Feature distribution</h4><div style="height:200px;"><canvas id="faDistChart"></canvas></div></div>
+          </div>
+          <h4 style="margin-top:1.5rem;">Flagged orders</h4>
+          <table class="data-table"><thead><tr><th>Order ID</th><th>Score</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="fraudTable"></tbody></table>
+          <div style="margin-top:0.75rem;">
+            <button id="fraudRetrainBtn" class="btn btn-secondary btn-sm"><i data-lucide="refresh-cw" class="icon-xs"></i> Retrain model</button>
+            <span style="margin-left:0.5rem;font-size:0.8rem;color:var(--text-muted);">Threshold: <strong id="fraudThresholdDisplay">0.50</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-announcements" class="admin-panel" style="display:none;">
+        <h1 class="page-title">Announcements</h1>
+        <p class="page-subtitle">Broadcast messages that appear as push notifications to all users.</p>
+        <div class="admin-section">
+          <h3><i data-lucide="megaphone" class="icon-sm"></i> Post an announcement</h3>
+          <div class="form-group"><label>Title</label><input id="annTitle" type="text" class="form-control" placeholder="e.g. New menu items!" /></div>
+          <div class="form-group"><label>Message</label><textarea id="annMessage" class="form-control" rows="3" placeholder="Write your announcement..."></textarea></div>
+          <div class="form-group"><label>Type</label><select id="annType" class="form-control"><option value="info">Info</option><option value="promo">Promo</option><option value="alert">Alert</option></select></div>
+          <button id="annPostBtn" class="btn btn-primary"><i data-lucide="send" class="icon-sm"></i> Post</button>
+          <div id="annResult" style="margin-top:0.75rem;font-size:0.9rem;"></div>
+        </div>
+        <div class="admin-section">
+          <h3>Previous announcements</h3>
+          <div id="announcementsList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="itemModal">
+    <div class="modal">
+      <h3 id="modalTitle">Add Menu Item</h3>
+      <div class="form-group"><label>Name</label><input id="itemName" type="text" class="form-control" placeholder="Item name" /></div>
+      <div class="form-group"><label>Category</label><select id="itemCategory" class="form-control"></select></div>
+      <div class="form-group"><label>Description</label><textarea id="itemDesc" class="form-control" rows="2" placeholder="Brief description"></textarea></div>
+      <div class="form-group"><label>Price (&#8358;)</label><input id="itemPrice" type="number" min="0" step="50" class="form-control" /></div>
+      <div class="form-group"><label>Image URL</label><input id="itemImage" type="text" class="form-control" placeholder="https://..." /></div>
+      <div class="form-group"><label>Emoji fallback</label><input id="itemEmoji" type="text" class="form-control" placeholder="&#x1f354;" maxlength="4" /></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-secondary">Cancel</button>
+        <button id="modalSave" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+        <p class="footer-tagline">Decentralized food ordering powered by blockchain. Pay with crypto, eat with confidence — no middlemen, no surprises.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="X (Twitter)"><i data-lucide="message-circle" class="icon-sm"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="camera" class="icon-sm"></i></a>
+          <a href="#" aria-label="GitHub"><i data-lucide="code" class="icon-sm"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="users" class="icon-sm"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div class="footer-col">
+        <h4>Powered By</h4>
+        <div class="footer-tech">
+          <span><i data-lucide="link-2" class="icon-sm"></i> Ethereum</span>
+          <span><i data-lucide="file-signature" class="icon-sm"></i> Solidity</span>
+          <span><i data-lucide="globe" class="icon-sm"></i> IPFS</span>
+          <span><i data-lucide="flame" class="icon-sm"></i> Firebase</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <strong>BlockBite</strong> — A Final Year Project in Blockchain & Smart Contract Technology</p>
+      <p class="footer-made">Made with <i data-lucide="heart" class="icon-xs"></i> for decentralized food ordering</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+      
+      <script>var PROXY_BASE=location.hostname==="localhost"||location.hostname==="127.0.0.1"?"https://block-bite.netlify.app/.netlify/functions/auth-proxy":"/.netlify/functions/auth-proxy";function proxyUrl(url){if(typeof url==="string"&&url.indexOf("identitytoolkit.googleapis.com")!==-1)return PROXY_BASE+"/"+url.split("/accounts:")[1].split("?")[0];return url}var __origFetch=window.fetch;window.fetch=function(url,opts){return __origFetch.call(this,proxyUrl(url),opts)};var __origOpen=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){if(arguments.length>=2)arguments[1]=proxyUrl(arguments[1]);return __origOpen.apply(this,arguments)}</script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/networks.js"></script>
+  <script src="js/web3.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/fraudDetection.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[build]
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/.netlify/functions/auth-proxy/*"
+  to = "/.netlify/functions/auth-proxy/:splat"
+  status = 200

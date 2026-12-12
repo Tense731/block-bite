@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — BlockBite</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+    <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="cart.html">Cart <span class="cart-badge" id="cartBadge">0</span></a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li id="navAuth"><a href="login.html" class="btn btn-primary btn-sm">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Checkout</h1>
+    <p class="page-subtitle">Connect your crypto wallet and confirm payment.</p>
+
+    <div class="checkout-wrapper">
+      <div>
+        <div class="wallet-card">
+          <h3><i data-lucide="map-pin"></i> Delivery Details</h3>
+          <div id="savedAddrWrap" class="form-group" style="display:none;">
+            <label>Use a saved address</label>
+            <select id="savedAddrSelect" class="form-control">
+              <option value="">-- enter manually below --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" id="custName" placeholder="Jane Doe" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" id="custPhone" placeholder="+234 800 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea class="form-control" id="custAddress" rows="3" placeholder="Street, City, State"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Delivery Notes (optional)</label>
+            <input type="text" class="form-control" id="custNotes" placeholder="Gate code, landmark, etc." />
+          </div>
+          <div class="form-group" id="saveAddrWrap" style="display:none;">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="checkbox" id="saveAddrCheckbox" />
+              <span style="font-size:0.9rem;">Save this address to my profile for next time</span>
+            </label>
+          </div>
+          <div class="form-group" id="referralWrap" style="display:none;">
+            <label>Referral code (optional)</label>
+            <div style="display:flex;gap:0.5rem;">
+              <input type="text" class="form-control" id="referralInput" placeholder="Friend's code" style="flex:1;text-transform:uppercase;" />
+              <button id="referralApplyBtn" type="button" class="btn btn-secondary">Apply</button>
+            </div>
+            <small id="referralStatus" style="color:var(--text-muted);"></small>
+          </div>
+        </div>
+        <div class="wallet-card">
+          <h3><i data-lucide="wallet"></i> Crypto Wallet</h3>
+          <div id="networkSelector" class="network-selector" style="margin:0.75rem 0 1rem;">
+            <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">Pay with</div>
+            <div id="networkOptions" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+          </div>
+          <div id="paymentModeSelector" style="margin:1rem 0;">
+            <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">Payment method</div>
+            <div id="paymentModeOptions" style="display:flex;flex-direction:column;gap:0.4rem;">
+              <label style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="bb-paymode" value="metamask" checked />
+                <span>MetaMask (ETH / USDT)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="bb-paymode" value="wallet_transfer" />
+                <span>Transfer to BlockBite Wallet</span>
+              </label>
+            </div>
+          </div>
+          <div id="walletTransferSection" class="wt-section" style="display:none;">
+            <div class="wt-header"><i data-lucide="arrow-down-to-line" class="wt-header-icon"></i> Send payment to BlockBite</div>
+            <div class="wt-body">
+              <div class="wt-qr-amount">
+                <div class="wt-qr-wrap" id="wtQrCanvas"></div>
+                <div class="wt-amount-section">
+                  <div class="wt-amount-box">
+                    <div class="wt-amount-label">Expected amount</div>
+                    <div id="wtAmount" class="wt-amount-value"></div>
+                  </div>
+                  <div id="wtNetworkBadge" class="wt-network-badge"></div>
+                </div>
+              </div>
+              <div class="wt-address-wrap">
+                <span class="wt-address-label">Send to</span>
+                <span id="wtAddress" class="wt-address-value"></span>
+                <button id="wtCopyBtn" class="wt-copy-btn"><i data-lucide="copy" class="icon-xs"></i> Copy</button>
+              </div>
+              <p id="wtNote" class="wt-note"></p>
+              <div id="wtStatus" class="wt-status-wrap"><span class="wt-dot"></span> Waiting for transaction...</div>
+              <div class="wt-actions">
+                <button id="wtCancelBtn" class="btn btn-secondary btn-sm"><i data-lucide="x-circle" class="icon-sm"></i> Cancel Order</button>
+              </div>
+            </div>
+          </div>
+          <div id="walletStatus" class="wallet-status">
+            <span class="status-dot"></span>
+            <div>
+              <div><strong>Not connected</strong></div>
+              <div class="wallet-address">Connect MetaMask to pay</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:1rem;">
+            <label>Verify you're human</label>
+            <div id="hcaptcha-checkout"></div>
+          </div>
+          <button id="connectWallet" class="btn btn-primary btn-block"><i data-lucide="wallet" class="icon-sm"></i> Connect MetaMask</button>
+        </div>
+      </div>
+      <div class="cart-summary" id="checkoutSummary"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay fraud-scan-overlay" id="fraudScanOverlay">
+    <div class="modal fraud-scan-modal">
+      <div class="fraud-scan-phase" id="fraudScanPhase">
+        <div class="fraud-scanner">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" stroke-width="8"/>
+            <circle id="fraudScanRing" cx="50" cy="50" r="40" fill="none" stroke="var(--primary)" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" style="transform:rotate(-90deg);transform-origin:50px 50px;transition:stroke-dashoffset 1.2s ease,stroke 0.4s;"/>
+          </svg>
+          <div class="fraud-scan-icon" id="fraudScanIcon"><i data-lucide="search" class="icon-2xl" style="color:var(--primary);"></i></div>
+        </div>
+        <h3 class="fraud-scan-title" id="fraudScanTitle">Scanning for Fraud</h3>
+        <p class="fraud-scan-status" id="fraudScanStatus">Initializing detection engine...</p>
+        <div class="fraud-scan-details" id="fraudScanDetails" style="display:none;">
+          <div class="fraud-scan-detail-row" id="fsDetail0"><span>Order total</span><span id="fsDTotal">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail1"><span>Delivery name</span><span id="fsDName">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail2"><span>Uniqueness ratio</span><span id="fsDUnique">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail3"><span>New user</span><span id="fsDNewUser">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail4"><span>Referral applied</span><span id="fsDReferral">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail5"><span>Phone pattern</span><span id="fsDPhonePattern">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail6"><span>Wallet connected</span><span id="fsDWallet">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail7"><span>Delivery notes</span><span id="fsDNotes">--</span></div>
+          <div class="fraud-scan-detail-row" id="fsDetail8"><span>Address detail</span><span id="fsDAddress">--</span></div>
+        </div>
+        <div class="fraud-scan-steps" id="fraudScanSteps">
+          <div class="fraud-scan-step" id="fsStep0"><i data-lucide="circle" class="icon-sm step-icon"></i> <span>Extract order features...</span></div>
+          <div class="fraud-scan-step" id="fsStep1"><i data-lucide="circle" class="icon-sm step-icon"></i> <span>Run Isolation Forest ensemble...</span></div>
+          <div class="fraud-scan-step" id="fsStep2"><i data-lucide="circle" class="icon-sm step-icon"></i> <span>Average path length across 100 trees...</span></div>
+          <div class="fraud-scan-step" id="fsStep3"><i data-lucide="circle" class="icon-sm step-icon"></i> <span>Cross-reference historical patterns...</span></div>
+          <div class="fraud-scan-step" id="fsStep4"><i data-lucide="circle" class="icon-sm step-icon"></i> <span>Compute anomaly score...</span></div>
+          <div class="fraud-scan-step" id="fsStep5"><i data-lucide="circle" class="icon-sm step-icon"></i> <span>Final verdict...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="fraudConfirmModal">
+    <div class="modal fraud-confirm-modal">
+      <div class="fraud-confirm-step" id="fraudCfmStep1">
+        <div class="fraud-confirm-icon-wrap">
+          <div class="fraud-confirm-icon danger"><i data-lucide="shield-alert"></i></div>
+        </div>
+        <h3>Transaction Flagged</h3>
+        <p class="fraud-confirm-pct">Anomaly score: <strong id="fraudConfirmPct">--%</strong></p>
+        <p class="fraud-confirm-lock"><i data-lucide="lock"></i> Payment temporarily blocked</p>
+        <div class="fraud-reasons" id="fraudConfirmReasons"></div>
+        <div class="modal-actions fraud-actions">
+          <button class="btn btn-secondary" id="fraudCancelBtn">Cancel Order</button>
+          <button class="btn btn-primary" id="fraudVerifyBtn"><i data-lucide="shield-check" class="icon-sm"></i> Verify Identity</button>
+        </div>
+      </div>
+      <div class="fraud-confirm-step" id="fraudCfmStep2" style="display:none;">
+        <div class="fraud-confirm-icon-wrap">
+          <div class="fraud-confirm-icon warning"><i data-lucide="mail"></i></div>
+        </div>
+        <h3>Verify Your Identity</h3>
+        <p class="fraud-confirm-subtitle">Enter your email to receive a verification code.</p>
+        <div class="fraud-email-row">
+          <input type="email" id="fraudVerifyEmail" class="form-control" placeholder="Enter your email address" value="" />
+          <button class="btn btn-primary" id="fraudSendCodeBtn"><i data-lucide="send" class="icon-sm"></i> Send Code</button>
+        </div>
+        <div class="fraud-email-preview" id="fraudEmailPreview" style="display:none;">
+          <div class="fraud-email-preview-header">
+            <i data-lucide="mail" class="fraud-email-icon"></i>
+            <span class="title">Security Alert — BlockBite</span>
+            <span class="time" id="fraudVerifyTime"><i data-lucide="clock" class="fraud-clock-icon"></i> sending...</span>
+          </div>
+          <p class="fraud-email-preview-body">Your verification code is:</p>
+          <div class="fraud-code-display" id="fraudVerifyCodeDisplay"><i data-lucide="loader" class="icon-sm spinning"></i> Sending...</div>
+          <p class="fraud-email-note" id="fraudVerifyEmailNote">Sending to: <strong id="fraudVerifyEmailDisplay"></strong></p>
+        </div>
+        <div class="fraud-code-section" id="fraudVerifyCodeSection" style="display:none;">
+          <label>Enter Code</label>
+          <input type="text" id="fraudVerifyCode" class="form-control fraud-verify-code" placeholder="000000" maxlength="6" />
+        </div>
+        <div class="fraud-verify-error" id="fraudVerifyError" style="display:none;"></div>
+        <div class="modal-actions fraud-actions">
+          <button class="btn btn-secondary" id="fraudVerifyBackBtn">Back</button>
+          <button class="btn btn-primary" id="fraudVerifySubmitBtn" style="display:none;"><i data-lucide="shield-check" class="icon-sm"></i> Verify</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="payModal">
+    <div class="modal">
+      <h3 id="modalTitle"><i data-lucide="link-2"></i> Confirm Payment</h3>
+      <p id="modalStepHint" style="color:var(--text-muted);margin-bottom:1rem;">Review the details below and approve the transaction in MetaMask.</p>
+      <div class="summary-row"><span>From</span><span class="wallet-address" id="modalFrom">--</span></div>
+      <div class="summary-row"><span>Amount</span><span id="modalAmount">--</span></div>
+      <div class="summary-row total"><span>Network</span><span id="modalNetwork">--</span></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelPay">Cancel</button>
+        <button class="btn btn-primary" id="confirmPay">Confirm & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+        <p class="footer-tagline">Decentralized food ordering powered by blockchain. Pay with crypto, eat with confidence — no middlemen, no surprises.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="X (Twitter)"><i data-lucide="message-circle" class="icon-sm"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="camera" class="icon-sm"></i></a>
+          <a href="#" aria-label="GitHub"><i data-lucide="code" class="icon-sm"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="users" class="icon-sm"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div class="footer-col">
+        <h4>Powered By</h4>
+        <div class="footer-tech">
+          <span><i data-lucide="link-2" class="icon-sm"></i> Ethereum</span>
+          <span><i data-lucide="file-signature" class="icon-sm"></i> Solidity</span>
+          <span><i data-lucide="globe" class="icon-sm"></i> IPFS</span>
+          <span><i data-lucide="flame" class="icon-sm"></i> Firebase</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <strong>BlockBite</strong> — A Final Year Project in Blockchain & Smart Contract Technology</p>
+      <p class="footer-made">Made with <i data-lucide="heart" class="icon-xs"></i> for decentralized food ordering</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+      
+      <script>var PROXY_BASE=location.hostname==="localhost"||location.hostname==="127.0.0.1"?"https://block-bite.netlify.app/.netlify/functions/auth-proxy":"/.netlify/functions/auth-proxy";function proxyUrl(url){if(typeof url==="string"&&url.indexOf("identitytoolkit.googleapis.com")!==-1)return PROXY_BASE+"/"+url.split("/accounts:")[1].split("?")[0];return url}var __origFetch=window.fetch;window.fetch=function(url,opts){return __origFetch.call(this,proxyUrl(url),opts)};var __origOpen=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){if(arguments.length>=2)arguments[1]=proxyUrl(arguments[1]);return __origOpen.apply(this,arguments)}</script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/networks.js"></script>
+  <script src="js/web3.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/fraudDetection.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/walletTransfer.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</body>
+</html>

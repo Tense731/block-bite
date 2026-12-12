@@ -1,0 +1,25 @@
+{
+  "name": "blockbite-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hardhat workspace for BlockBite escrow contracts (Sepolia native, BSC USDT, Base native).",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "check": "node scripts/check-config.js",
+    "deploy:sepolia": "hardhat run scripts/deploy-foodorder.js --network sepolia",
+    "deploy:base": "hardhat run scripts/deploy-foodorder.js --network base",
+    "deploy:bsc": "hardhat run scripts/deploy-foodorder-token.js --network bsc",
+    "verify:sepolia": "hardhat verify --network sepolia",
+    "verify:base": "hardhat verify --network base",
+    "verify:bsc": "hardhat verify --network bsc"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.22.10"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2"
+  }
+}
