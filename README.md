@@ -4,10 +4,19 @@
 
 **BlockBite** is a Final Year Project in Blockchain & Smart Contract Technology. It eliminates middlemen in food delivery by using Ethereum smart contracts for secure, verifiable payments with automatic refunds on cancellation.
 
+![Solidity](https://img.shields.io/badge/Solidity-363636?logo=solidity&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black) ![Hardhat](https://img.shields.io/badge/Hardhat-FFF100) ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?logo=netlify&logoColor=white)
+
+## Live demo
+
+[Launch BlockBite](https://block-bite.netlify.app/)
+
+Academic final-year project exploring blockchain-based food ordering, smart contract escrow and multi-chain checkout. Use testnet funds for experimentation; live contract deployments and security have not been independently verified.
+
 ---
 
 ## Table of Contents
 
+- [Live demo](#live-demo)
 - [Features](#features)
 - [Architecture Diagram](#architecture-diagram)
 - [Flowchart Diagram](#flowchart-diagram)
@@ -514,3 +523,7 @@ Pending ──(confirmOrder)──► Confirmed ──(markDelivered)──► D
 ## License
 
 MIT — Built as a Final Year Project in Blockchain & Smart Contract Technology (2026).
+
+## Developer
+
+**Abon Bamise (Tense)** — [GitHub profile](https://github.com/Tense731)
