@@ -5,10 +5,12 @@ const emptyResult = document.getElementById('emptyResult');
 const search = document.getElementById('searchInput');
 const catFilter = document.getElementById('categoryFilter');
 const sortFilter = document.getElementById('sortFilter');
+const categoryPills = document.getElementById('categoryPills');
+const resultsMeta = document.getElementById('menuResultsMeta');
 
 let menuItems = []; // populated from Firestore
 
-// Populate category options
+// Populate category options + quick filter pills
 CATEGORIES.forEach(c => {
   const opt = document.createElement('option');
   opt.value = c;
@@ -16,12 +18,30 @@ CATEGORIES.forEach(c => {
   catFilter.appendChild(opt);
 });
 
+function renderCategoryPills() {
+  if (!categoryPills) return;
+  const active = catFilter.value || 'All';
+  categoryPills.innerHTML = CATEGORIES.map(c => `
+    <button type="button" class="category-pill ${c === active ? 'active' : ''}" data-cat="${c}" role="tab" aria-selected="${c === active}">
+      ${c}
+    </button>
+  `).join('');
+  categoryPills.querySelectorAll('.category-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      catFilter.value = btn.dataset.cat;
+      renderCategoryPills();
+      renderMenu();
+    });
+  });
+}
+
 // Pre-fill search/category from URL (?q=... or ?category=...)
 const urlParams = new URLSearchParams(window.location.search);
 const initialQuery = urlParams.get('q');
 const initialCategory = urlParams.get('category');
 if (initialQuery) search.value = initialQuery;
 if (initialCategory && CATEGORIES.includes(initialCategory)) catFilter.value = initialCategory;
+renderCategoryPills();
 
 function renderMenu() {
   const q = search.value.trim().toLowerCase();
@@ -42,6 +62,13 @@ function renderMenu() {
   if (sort === 'price-asc') items.sort((a, b) => a.price - b.price);
   else if (sort === 'price-desc') items.sort((a, b) => b.price - a.price);
   else if (sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+
+  if (resultsMeta) {
+    const totalAvail = menuItems.filter(f => f.available).length;
+    resultsMeta.textContent = items.length === totalAvail
+      ? `${items.length} meal${items.length !== 1 ? 's' : ''}`
+      : `Showing ${items.length} of ${totalAvail} meals`;
+  }
 
   if (items.length === 0) {
     grid.innerHTML = '';
@@ -112,7 +139,10 @@ async function loadMenu() {
 }
 
 search.addEventListener('input', renderMenu);
-catFilter.addEventListener('change', renderMenu);
+catFilter.addEventListener('change', () => {
+  renderCategoryPills();
+  renderMenu();
+});
 sortFilter.addEventListener('change', renderMenu);
 
 loadMenu();

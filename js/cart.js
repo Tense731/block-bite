@@ -45,14 +45,17 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <div class="cart-item-info">
                 <h4>${i.name}</h4>
-                <div class="price">${formatNaira(i.price)}</div>
+                <div class="cart-item-prices">
+                  <span class="price">${formatNaira(i.price)}</span>
+                  ${i.qty > 1 ? `<span class="line-subtotal">Subtotal: ${formatNaira(i.price * i.qty)}</span>` : ''}
+                </div>
                 <div class="qty-controls">
-                  <button class="qty-btn" data-action="dec" data-id="${i.id}"><i data-lucide="minus" class="icon-sm"></i></button>
-                  <span>${i.qty}</span>
-                  <button class="qty-btn" data-action="inc" data-id="${i.id}"><i data-lucide="plus" class="icon-sm"></i></button>
+                  <button class="qty-btn" data-action="dec" data-id="${i.id}" aria-label="Decrease quantity"><i data-lucide="minus" class="icon-sm"></i></button>
+                  <span class="qty-value">${i.qty}</span>
+                  <button class="qty-btn" data-action="inc" data-id="${i.id}" aria-label="Increase quantity"><i data-lucide="plus" class="icon-sm"></i></button>
                 </div>
               </div>
-              <button class="remove-btn" data-action="remove" data-id="${i.id}" title="Remove"><i data-lucide="x"></i></button>
+              <button class="remove-btn" data-action="remove" data-id="${i.id}" title="Remove" aria-label="Remove item"><i data-lucide="trash-2" class="icon-sm"></i></button>
             </div>
           `).join('')}
         </div>

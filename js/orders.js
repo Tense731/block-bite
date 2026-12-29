@@ -52,7 +52,7 @@ function renderOrders(orders) {
         const paySymbol = o.paymentSymbol || 'ETH';
         const payAmount = o.tokenAmount || o.ethAmount;
         return `
-        <div class="order-card">
+        <div class="order-card order-card--${o.status || 'pending'}">
           <div class="order-header">
             <div>
               <div class="order-id">${o.id}</div>

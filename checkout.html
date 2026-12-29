@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Checkout — BlockBite</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
   <nav class="navbar" id="navbar">
@@ -21,8 +24,15 @@
   </nav>
 
   <div class="container">
+    <div class="checkout-stepper" aria-label="Checkout progress">
+      <a href="cart.html" class="stepper-step done"><span class="stepper-num"><i data-lucide="check" class="icon-xs"></i></span><span>Cart</span></a>
+      <span class="stepper-line done"></span>
+      <div class="stepper-step active"><span class="stepper-num">2</span><span>Checkout</span></div>
+      <span class="stepper-line"></span>
+      <div class="stepper-step"><span class="stepper-num">3</span><span>Receipt</span></div>
+    </div>
     <h1 class="page-title">Checkout</h1>
-    <p class="page-subtitle">Connect your crypto wallet and confirm payment.</p>
+    <p class="page-subtitle">Confirm your delivery address and settle securely with crypto.</p>
 
     <div class="checkout-wrapper">
       <div>
@@ -73,14 +83,20 @@
           </div>
           <div id="paymentModeSelector" style="margin:1rem 0;">
             <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">Payment method</div>
-            <div id="paymentModeOptions" style="display:flex;flex-direction:column;gap:0.4rem;">
-              <label style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;">
+            <div id="paymentModeOptions" class="pay-option-list">
+              <label class="pay-option">
                 <input type="radio" name="bb-paymode" value="metamask" checked />
-                <span>MetaMask (ETH / USDT)</span>
+                <div class="pay-option-body">
+                  <strong>MetaMask (ETH / USDT)</strong>
+                  <span>Pay directly via browser wallet &amp; smart contract escrow</span>
+                </div>
               </label>
-              <label style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;">
+              <label class="pay-option">
                 <input type="radio" name="bb-paymode" value="wallet_transfer" />
-                <span>Transfer to BlockBite Wallet</span>
+                <div class="pay-option-body">
+                  <strong>Transfer to BlockBite Wallet</strong>
+                  <span>Scan QR or send exact amount from any crypto wallet or exchange</span>
+                </div>
               </label>
             </div>
           </div>

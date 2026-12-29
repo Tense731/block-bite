@@ -35,13 +35,11 @@ function renderNetworkSelector() {
       ? ''
       : ' <span style="color:var(--danger); font-size:0.75rem;">(not deployed)</span>';
     return `
-      <label style="display:flex; align-items:center; gap:0.6rem; padding:0.55rem 0.75rem; border:1px solid var(--border); border-radius:8px; cursor:pointer;">
+      <label class="pay-option">
         <input type="radio" name="bb-network" value="${n.key}" ${checked} />
-        <div style="flex:1;">
-          <div style="font-weight:600;">${n.label} ${tag}</div>
-          <div style="font-size:0.75rem; color:var(--text-muted);">
-            Pay in ${n.paymentSymbol}${undeployed}
-          </div>
+        <div class="pay-option-body">
+          <strong>${n.label} ${tag}</strong>
+          <span>Pay in ${n.paymentSymbol}${undeployed}</span>
         </div>
       </label>`;
   }).join('');

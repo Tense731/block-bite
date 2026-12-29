@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu — BlockBite</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
   <nav class="navbar" id="navbar">
@@ -21,24 +24,31 @@
   </nav>
 
   <div class="container">
-    <h1 class="page-title">Our Menu</h1>
-    <p class="page-subtitle">Browse and add meals to your cart. Pay with crypto at checkout.</p>
+    <div class="page-hero-bar">
+      <div>
+        <h1 class="page-title">Our Menu</h1>
+        <p class="page-subtitle">Fresh meals, instant crypto settlement, zero middlemen.</p>
+      </div>
+      <div class="menu-results-meta" id="menuResultsMeta"></div>
+    </div>
 
     <div class="menu-controls">
       <div class="search-wrapper">
         <i data-lucide="search" class="icon-sm search-icon"></i>
-        <input type="text" id="searchInput" class="search-box" placeholder="Search meals..." />
+        <input type="text" id="searchInput" class="search-box" placeholder="Search meals, ingredients..." />
       </div>
       <div class="menu-filters">
         <select id="categoryFilter" class="filter-select" aria-label="Filter by category"></select>
         <select id="sortFilter" class="filter-select" aria-label="Sort meals">
-          <option value="default">Sort by</option>
+          <option value="default">Sort: Featured</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
           <option value="name">Name (A-Z)</option>
         </select>
       </div>
     </div>
+
+    <div class="category-pills" id="categoryPills" role="tablist" aria-label="Meal categories"></div>
 
     <div id="menuGrid" class="menu-grid"></div>
     <div id="emptyResult" class="empty-state" style="display:none;">

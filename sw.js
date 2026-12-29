@@ -1,5 +1,5 @@
 /* BlockBite service worker — push notifications + offline caching. */
-const CACHE_VERSION = 'blockbite-v2';
+const CACHE_VERSION = 'blockbite-v3';
 const CACHE_ASSETS = [
   '/',
   '/index.html',
@@ -7,18 +7,18 @@ const CACHE_ASSETS = [
   '/orders.html',
   '/cart.html',
   '/login.html',
-  '/css/style.css',
+  '/css/style.css?v=3',
   '/js/app.js',
   '/js/data.js',
   '/js/firebase-config.js',
-  '/js/web3.js',
-  '/assets/og-blockbite.png',
-  '/assets/notification-sound.mp3'
+  '/js/web3.js'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CACHE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_VERSION)
+      .then((cache) => cache.addAll(CACHE_ASSETS).catch(() => {}))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -32,17 +32,17 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (!e.request.url.startsWith(self.location.origin)) return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const networkFetch = fetch(e.request).then((response) => {
+    fetch(e.request)
+      .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
           caches.open(CACHE_VERSION).then((cache) => cache.put(e.request, clone));
         }
         return response;
-      }).catch(() => null);
-      return cached || networkFetch;
-    })
+      })
+      .catch(() => caches.match(e.request))
   );
 });
 

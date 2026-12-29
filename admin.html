@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — BlockBite</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
   <nav class="navbar" id="navbar">
@@ -45,10 +48,26 @@
         <h1 class="page-title">Overview</h1>
         <p class="page-subtitle">Welcome back, Admin.</p>
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value" id="statOrders">0</div><div class="stat-change">+12% this week</div></div>
-          <div class="stat-card"><div class="stat-label">Revenue (NGN)</div><div class="stat-value" id="statRevenue">&#8358;0</div><div class="stat-change">+8.5% this week</div></div>
-          <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value" id="statUsers">0</div><div class="stat-change" id="statUsersChange">-</div></div>
-          <div class="stat-card"><div class="stat-label">On-chain Tx</div><div class="stat-value" id="statTx">0</div><div class="stat-change">All confirmed</div></div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-label">Total Orders</div><span class="stat-badge-icon"><i data-lucide="package" class="icon-sm"></i></span></div>
+            <div class="stat-value" id="statOrders">0</div>
+            <div class="stat-change">+12% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-label">Revenue (NGN)</div><span class="stat-badge-icon accent"><i data-lucide="banknote" class="icon-sm"></i></span></div>
+            <div class="stat-value" id="statRevenue">&#8358;0</div>
+            <div class="stat-change">+8.5% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-label">Total Users</div><span class="stat-badge-icon success"><i data-lucide="users" class="icon-sm"></i></span></div>
+            <div class="stat-value" id="statUsers">0</div>
+            <div class="stat-change" id="statUsersChange">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-label">On-chain Tx</div><span class="stat-badge-icon warning"><i data-lucide="link-2" class="icon-sm"></i></span></div>
+            <div class="stat-value" id="statTx">0</div>
+            <div class="stat-change">All confirmed</div>
+          </div>
         </div>
         <div class="admin-section">
           <h3>Recent Orders</h3>

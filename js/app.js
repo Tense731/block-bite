@@ -597,6 +597,33 @@ function initNav() {
     if (normalizePage(a.getAttribute('href')) === current) a.classList.add('active');
     else a.classList.remove('active');
   });
+
+  // Inject mobile bottom navigation bar on customer pages (not admin)
+  if (!document.querySelector('.admin-layout') && !document.getElementById('mobileBottomNav')) {
+    const bnav = document.createElement('nav');
+    bnav.id = 'mobileBottomNav';
+    bnav.className = 'mobile-bottom-nav no-print';
+    bnav.setAttribute('aria-label', 'Mobile navigation');
+    const items = [
+      { href: 'index.html', key: 'index', icon: 'home', label: 'Home' },
+      { href: 'menu.html', key: 'menu', icon: 'utensils', label: 'Menu' },
+      { href: 'cart.html', key: 'cart', icon: 'shopping-bag', label: 'Cart', badge: true },
+      { href: 'orders.html', key: 'orders', icon: 'package', label: 'Orders' },
+      { href: 'profile.html', key: 'profile', icon: 'user', label: 'Account' }
+    ];
+    bnav.innerHTML = items.map(it => `
+      <a href="${it.href}" class="mbn-item ${current === it.key ? 'active' : ''}">
+        <span class="mbn-icon-wrap">
+          <i data-lucide="${it.icon}" class="icon-md"></i>
+          ${it.badge ? '<span class="cart-badge mbn-badge" style="display:none;">0</span>' : ''}
+        </span>
+        <span class="mbn-label">${it.label}</span>
+      </a>
+    `).join('');
+    document.body.appendChild(bnav);
+    document.body.classList.add('has-bottom-nav');
+  }
+
   Cart.updateBadge();
   updateNavAuth();
   initPasswordToggles();

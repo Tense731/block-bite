@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BlockBite — Blockchain Food Ordering</title>
   <meta name="theme-color" content="#ff6b35" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
   <nav class="navbar" id="navbar">
@@ -24,21 +27,28 @@
   <section class="hero">
     <div class="hero-content">
       <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
         <i data-lucide="shield-check" class="icon-sm"></i>
-        Secured by Blockchain
+        Secured by Blockchain Escrow
       </div>
       <h1>Order Food. <span class="gradient-text">Pay with Crypto.</span> No Middleman.</h1>
       <p>BlockBite is a decentralized food ordering platform powered by smart contracts, secure payments on Ethereum, and IPFS storage.</p>
       <form id="heroSearchForm" class="hero-search">
         <div class="hero-search-field">
           <i data-lucide="search" class="icon-sm search-icon"></i>
-          <input type="text" id="heroSearchInput" placeholder="Search meals..." />
+          <input type="text" id="heroSearchInput" placeholder="Search jollof, suya, pizza, burgers..." />
         </div>
         <button type="submit" class="btn btn-primary">Search</button>
       </form>
       <div class="hero-cta">
-        <a href="menu.html" class="btn btn-primary"><i data-lucide="utensils" class="icon-sm"></i> Browse Menu</a>
-        <a href="register.html" class="btn btn-secondary"><i data-lucide="user-plus" class="icon-sm"></i> Create Account</a>
+        <a href="menu.html" class="btn btn-primary btn-lg"><i data-lucide="utensils" class="icon-sm"></i> Browse Menu</a>
+        <a href="register.html" class="btn btn-secondary btn-lg"><i data-lucide="user-plus" class="icon-sm"></i> Create Account</a>
+      </div>
+      <div class="hero-trust-strip">
+        <span class="trust-pill"><i data-lucide="link-2" class="icon-xs"></i> Ethereum Sepolia</span>
+        <span class="trust-pill"><i data-lucide="coins" class="icon-xs"></i> BSC USDT</span>
+        <span class="trust-pill"><i data-lucide="layers" class="icon-xs"></i> Base Network</span>
+        <span class="trust-pill"><i data-lucide="lock" class="icon-xs"></i> Auto-Refund Escrow</span>
       </div>
     </div>
   </section>
