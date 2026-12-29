@@ -6,35 +6,42 @@
   <title>Admin — BlockBite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
 <body>
   <nav class="navbar" id="navbar">
-    <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite <span style="font-size:0.75rem;color:var(--text-muted);margin-left:0.5rem;">Admin</span></a>
-    <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><i data-lucide="utensils-crossed" class="icon-sm"></i></span>
+        <span class="logo-text">BlockBite</span> <span class="logo-badge">Admin</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+      <ul class="nav-links">
+      <li><a href="index.html">Storefront</a></li>
       <li><a href="menu.html">Menu</a></li>
-      <li><a href="admin.html">Admin</a></li>
+      <li><a href="admin.html" class="active">Console</a></li>
       <li id="navAuth"><a href="#" id="logoutLink" class="btn btn-secondary btn-sm">Logout</a></li>
-    </ul>
+      </ul>
+    </div>
   </nav>
 
   <div class="admin-layout">
     <aside class="admin-sidebar">
-      <h4>Dashboard</h4>
+      <h4>Operations</h4>
       <ul class="sidebar-nav">
         <li><a data-section="overview" class="active"><i data-lucide="layout-dashboard" class="icon-sm"></i> Overview</a></li>
         <li><a data-section="menu"><i data-lucide="utensils" class="icon-sm"></i> Manage Menu</a></li>
         <li><a data-section="orders"><i data-lucide="package" class="icon-sm"></i> Orders</a></li>
-        <li><a data-section="transactions"><i data-lucide="link-2" class="icon-sm"></i> Transactions</a></li>
         <li><a data-section="users"><i data-lucide="users" class="icon-sm"></i> Users</a></li>
+        <li class="sidebar-group-label" aria-hidden="true">Finance &amp; Chain</li>
+        <li><a data-section="transactions"><i data-lucide="link-2" class="icon-sm"></i> Transactions</a></li>
         <li><a data-section="reports"><i data-lucide="bar-chart-3" class="icon-sm"></i> Reports</a></li>
         <li><a data-section="treasury"><i data-lucide="wallet" class="icon-sm"></i> Treasury</a></li>
-        <li><a data-section="settings"><i data-lucide="settings" class="icon-sm"></i> Settings</a></li>
+        <li class="sidebar-group-label" aria-hidden="true">Security &amp; System</li>
         <li><a data-section="fraud"><i data-lucide="shield-alert" class="icon-sm"></i> Fraud Detection</a></li>
         <li><a data-section="announcements"><i data-lucide="megaphone" class="icon-sm"></i> Announcements</a></li>
+        <li><a data-section="settings"><i data-lucide="settings" class="icon-sm"></i> Settings</a></li>
       </ul>
     </aside>
 
@@ -370,43 +377,64 @@
   </div>
 
   <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
-        <p class="footer-tagline">Decentralized food ordering powered by blockchain. Pay with crypto, eat with confidence — no middlemen, no surprises.</p>
-        <div class="footer-socials">
-          <a href="#" aria-label="X (Twitter)"><i data-lucide="message-circle" class="icon-sm"></i></a>
-          <a href="#" aria-label="Instagram"><i data-lucide="camera" class="icon-sm"></i></a>
-          <a href="#" aria-label="GitHub"><i data-lucide="code" class="icon-sm"></i></a>
-          <a href="#" aria-label="LinkedIn"><i data-lucide="users" class="icon-sm"></i></a>
+    <div class="footer-shell">
+      <div class="footer-banner">
+        <div class="footer-banner-left">
+          <span class="footer-live-pill"><span class="hero-badge-dot"></span> Smart Contract Escrow Live · Sepolia · Base · BSC</span>
+          <h3>Craving something hot? Settle directly on-chain.</h3>
+        </div>
+        <div class="footer-banner-actions">
+          <a href="menu.html" class="btn btn-primary"><i data-lucide="utensils" class="icon-sm"></i> Explore Menu</a>
+          <a href="orders.html" class="btn btn-secondary"><i data-lucide="package" class="icon-sm"></i> Track Order</a>
         </div>
       </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="cart.html">Cart</a>
-        <a href="orders.html">My Orders</a>
-      </div>
-      <div class="footer-col">
-        <h4>Account</h4>
-        <a href="login.html">Login</a>
-        <a href="register.html">Sign Up</a>
-        <a href="admin.html">Admin Panel</a>
-      </div>
-      <div class="footer-col">
-        <h4>Powered By</h4>
-        <div class="footer-tech">
-          <span><i data-lucide="link-2" class="icon-sm"></i> Ethereum</span>
-          <span><i data-lucide="file-signature" class="icon-sm"></i> Solidity</span>
-          <span><i data-lucide="globe" class="icon-sm"></i> IPFS</span>
-          <span><i data-lucide="flame" class="icon-sm"></i> Firebase</span>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark"><i data-lucide="utensils-crossed" class="icon-sm"></i></span>
+            <span class="logo-text">BlockBite</span>
+          </a>
+          <p class="footer-tagline">Decentralized food ordering powered by smart contracts. Pay with crypto, track in real time, and eat with confidence — zero middlemen, automatic escrow refunds.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="X (Twitter)"><i data-lucide="message-circle" class="icon-sm"></i></a>
+            <a href="#" aria-label="Instagram"><i data-lucide="camera" class="icon-sm"></i></a>
+            <a href="#" aria-label="GitHub"><i data-lucide="code" class="icon-sm"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-lucide="users" class="icon-sm"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Order</h4>
+          <a href="index.html">Home</a>
+          <a href="menu.html">Full Menu</a>
+          <a href="cart.html">Shopping Cart</a>
+          <a href="orders.html">My Orders</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="login.html">Sign In</a>
+          <a href="register.html">Create Account</a>
+          <a href="profile.html">My Profile</a>
+          <a href="admin.html">Admin Console</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Protocol Stack</h4>
+          <div class="footer-tech">
+            <span><i data-lucide="link-2" class="icon-xs"></i> Ethereum</span>
+            <span><i data-lucide="file-signature" class="icon-xs"></i> Solidity</span>
+            <span><i data-lucide="globe" class="icon-xs"></i> IPFS</span>
+            <span><i data-lucide="flame" class="icon-xs"></i> Firebase</span>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 <strong>BlockBite</strong> — A Final Year Project in Blockchain & Smart Contract Technology</p>
-      <p class="footer-made">Made with <i data-lucide="heart" class="icon-xs"></i> for decentralized food ordering</p>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>BlockBite</strong> — Decentralized Food Ordering &amp; Smart Contract Escrow</p>
+        <p class="footer-made">Crafted with <i data-lucide="heart" class="icon-xs"></i> for Web3 dining</p>
+      </div>
     </div>
   </footer>
 

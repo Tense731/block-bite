@@ -51,6 +51,16 @@ function renderOrders(orders) {
         const net       = getNetwork(chainKey);
         const paySymbol = o.paymentSymbol || 'ETH';
         const payAmount = o.tokenAmount || o.ethAmount;
+        const stages = ['confirmed', 'preparing', 'delivering', 'delivered'];
+        const stageIdx = stages.indexOf(o.status);
+        const trackerHtml = o.status !== 'cancelled' ? `
+          <div class="order-tracker" aria-label="Order progress">
+            ${stages.map((st, idx) => {
+              const done = stageIdx >= idx;
+              const current = stageIdx === idx && o.status !== 'delivered';
+              return `<div class="ot-step ${done ? 'done' : ''} ${current ? 'current' : ''}"><span class="ot-dot"></span><span>${statusLabel(st)}</span></div>`;
+            }).join('')}
+          </div>` : '';
         return `
         <div class="order-card order-card--${o.status || 'pending'}">
           <div class="order-header">
@@ -60,6 +70,7 @@ function renderOrders(orders) {
             </div>
             <span class="status-badge status-${o.status}">${statusLabel(o.status)}</span>
           </div>
+          ${trackerHtml}
           <div class="order-items">
             ${(o.items || []).map(i => `<div><i data-lucide="dot" class="icon-sm"></i> ${i.name} × ${i.qty}</div>`).join('')}
           </div>

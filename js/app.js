@@ -431,10 +431,10 @@ function injectNotifyBell() {
 
   // Insert mobile bell before hamburger
   const menuToggle = document.querySelector('.menu-toggle');
-  if (menuToggle) {
-    navbar.insertBefore(mobileBell, menuToggle);
+  if (menuToggle && menuToggle.parentNode) {
+    menuToggle.parentNode.insertBefore(mobileBell, menuToggle);
   } else {
-    navbar.appendChild(mobileBell);
+    (navbar.querySelector('.navbar-inner') || navbar).appendChild(mobileBell);
   }
 
   if (typeof NotifyApp !== 'undefined') {
@@ -584,8 +584,8 @@ function initNav() {
     mobileThemeBtn.innerHTML = `<i data-lucide="${themeIcon}" class="icon-md"></i>`;
     mobileThemeBtn.addEventListener('click', () => Theme.toggle());
     const menuToggle = navbar.querySelector('.menu-toggle');
-    if (menuToggle) navbar.insertBefore(mobileThemeBtn, menuToggle);
-    else navbar.appendChild(mobileThemeBtn);
+    if (menuToggle && menuToggle.parentNode) menuToggle.parentNode.insertBefore(mobileThemeBtn, menuToggle);
+    else (navbar.querySelector('.navbar-inner') || navbar).appendChild(mobileThemeBtn);
   }
 
   const normalizePage = (href) => {

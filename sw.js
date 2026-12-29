@@ -1,5 +1,5 @@
 /* BlockBite service worker — push notifications + offline caching. */
-const CACHE_VERSION = 'blockbite-v3';
+const CACHE_VERSION = 'blockbite-v4';
 const CACHE_ASSETS = [
   '/',
   '/index.html',
@@ -7,7 +7,7 @@ const CACHE_ASSETS = [
   '/orders.html',
   '/cart.html',
   '/login.html',
-  '/css/style.css?v=3',
+  '/css/style.css?v=4',
   '/js/app.js',
   '/js/data.js',
   '/js/firebase-config.js',
