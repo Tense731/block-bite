@@ -52,7 +52,9 @@
         </div>
         <div class="admin-section">
           <h3>Recent Orders</h3>
-          <table class="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrdersTable"></tbody></table>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrdersTable"></tbody></table>
+          </div>
         </div>
       </section>
 
@@ -60,8 +62,10 @@
         <h1 class="page-title">Manage Menu</h1>
         <p class="page-subtitle">Add, edit, or remove food items.</p>
         <div class="admin-section">
-          <h3>Menu Items <button id="addItemBtn" class="btn btn-primary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add Item</button></h3>
-          <table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="menuTable"></tbody></table>
+          <h3 class="admin-section-head"><span>Menu Items</span> <button id="addItemBtn" class="btn btn-primary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add Item</button></h3>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="menuTable"></tbody></table>
+          </div>
         </div>
       </section>
 
@@ -69,9 +73,9 @@
         <h1 class="page-title">All Orders</h1>
         <p class="page-subtitle">Update status, refund customers, track delivery.</p>
         <div class="admin-section">
-          <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
-            <input id="ordersSearch" type="text" class="form-control" placeholder="Search by order id, customer, tx hash, on-chain id..." style="flex:1;" />
-            <select id="ordersStatusFilter" class="form-control" style="max-width:180px;">
+          <div class="admin-filter-row">
+            <input id="ordersSearch" type="text" class="form-control" placeholder="Search by order id, customer, tx hash, on-chain id..." />
+            <select id="ordersStatusFilter" class="form-control admin-filter-select">
               <option value="">All statuses</option>
               <option value="confirmed">Confirmed</option>
               <option value="preparing">Preparing</option>
@@ -79,7 +83,9 @@
               <option value="cancelled">Cancelled</option>
             </select>
           </div>
-          <table class="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTable"></tbody></table>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTable"></tbody></table>
+          </div>
         </div>
       </section>
 
@@ -87,7 +93,9 @@
         <h1 class="page-title">Blockchain Transactions</h1>
         <p class="page-subtitle">All payments recorded on-chain.</p>
         <div class="admin-section">
-          <table class="data-table"><thead><tr><th>Tx Hash</th><th>Order ID</th><th>Amount</th><th>Network</th><th>Status</th></tr></thead><tbody id="txTable"></tbody></table>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>Tx Hash</th><th>Order ID</th><th>Amount</th><th>Network</th><th>Status</th></tr></thead><tbody id="txTable"></tbody></table>
+          </div>
         </div>
       </section>
 
@@ -96,7 +104,9 @@
         <p class="page-subtitle">Registered users and their order history.</p>
         <div class="admin-section">
           <input id="usersSearch" type="text" class="form-control" placeholder="Search by name, email, phone, or wallet..." style="margin-bottom:0.75rem;" />
-          <table class="data-table"><thead><tr><th>Name</th><th>Contact</th><th>Wallet</th><th>Role</th><th>Joined</th><th>Orders</th><th>Spent (NGN)</th><th>Actions</th></tr></thead><tbody id="usersTable"></tbody></table>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>Name</th><th>Contact</th><th>Wallet</th><th>Role</th><th>Joined</th><th>Orders</th><th>Spent (NGN)</th><th>Actions</th></tr></thead><tbody id="usersTable"></tbody></table>
+          </div>
         </div>
       </section>
 
@@ -109,7 +119,9 @@
         </div>
         <div class="admin-section">
           <h3>Top-selling items</h3>
-          <table class="data-table"><thead><tr><th>#</th><th>Item</th><th>Units sold</th><th>Revenue (NGN)</th><th>Share</th></tr></thead><tbody id="topItemsTable"></tbody></table>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>#</th><th>Item</th><th>Units sold</th><th>Revenue (NGN)</th><th>Share</th></tr></thead><tbody id="topItemsTable"></tbody></table>
+          </div>
         </div>
       </section>
 
@@ -127,7 +139,9 @@
         </div>
         <div class="admin-section" id="treasuryBalancesWrap" style="display:none;">
           <h3>Balances</h3>
-          <table class="data-table"><thead><tr><th>What</th><th>Amount</th><th>Address</th></tr></thead><tbody id="treasuryBalances"></tbody></table>
+          <div class="table-responsive">
+            <table class="data-table"><thead><tr><th>What</th><th>Amount</th><th>Address</th></tr></thead><tbody id="treasuryBalances"></tbody></table>
+          </div>
         </div>
         <div class="admin-section" id="treasurySendWrap" style="display:none;">
           <h3>Send funds</h3>
@@ -178,44 +192,125 @@
             <div class="fraud-test-score-label">ANOMALY SCORE</div>
             <div class="fraud-test-score-value" id="fraudTestScore">0.000</div>
             <div class="fraud-test-bar-wrap"><div class="fraud-test-bar" id="fraudTestBar" style="width:0%;"></div></div>
-            <div class="fraud-test-label" id="fraudTestLabel">--</div>
-            <div class="fraud-training-info"><span>Training: <strong id="fraudTrainingSource" style="color:var(--accent);">loading...</strong></span></div>
+            <div class="fraud-test-label" id="fraudTestLabel">—</div>
+            <div class="fraud-training-info">
+              <span>Training: <strong id="fraudTrainingSource" style="color:var(--accent);">loading...</strong></span>
+              <span>Threshold: <strong id="fraudThresholdDisplay">0.62</strong></span>
+              <button id="fraudRetrainBtn" class="btn btn-secondary btn-sm">
+                <i data-lucide="refresh-cw" class="icon-sm"></i> Retrain
+              </button>
+            </div>
           </div>
-          <div class="fraud-sliders" id="fraudSliders">
-            <div class="fraud-slider-row"><label>Order total (1&ndash;200)</label><input type="range" id="ftTotal" min="1" max="200" value="30" /><span id="ftTotalVal">30</span></div>
-            <div class="fraud-slider-row"><label>Items (1&ndash;20)</label><input type="range" id="ftItems" min="1" max="20" value="3" /><span id="ftItemsVal">3</span></div>
-            <div class="fraud-slider-row"><label>Max qty of any item (1&ndash;20)</label><input type="range" id="ftMaxQty" min="1" max="20" value="2" /><span id="ftMaxQtyVal">2</span></div>
-            <div class="fraud-slider-row"><label>New user?</label><input type="range" id="ftNewUser" min="0" max="1" value="0" /><span id="ftNewUserVal">No</span></div>
-            <div class="fraud-slider-row"><label>Referral applied</label><input type="range" id="ftReferral" min="0" max="1" value="0" /><span id="ftReferralVal">No</span></div>
-            <div class="fraud-slider-row"><label>Realistic phone?</label><input type="range" id="ftRealisticPhone" min="0" max="1" value="1" /><span id="ftRealisticPhoneVal">Yes</span></div>
-            <div class="fraud-slider-row"><label>Notes provided</label><input type="range" id="ftNotesProvided" min="0" max="1" value="1" /><span id="ftNotesProvidedVal">Yes</span></div>
-            <div class="fraud-slider-row"><label>Detailed address?</label><input type="range" id="ftAddrDetailed" min="0" max="1" value="1" /><span id="ftAddrDetailedVal">Yes</span></div>
+          <div class="fraud-simulator-grid">
+            <div class="form-group">
+              <label for="ftTotal">Order Total (&#8358;)</label>
+              <input type="range" id="ftTotal" min="500" max="300000" step="500" value="5000" />
+              <div class="fraud-range-labels">
+                <span id="ftTotalVal">&#8358;5,000</span>
+                <span>&#8358;300k</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ftItems">Number of Items</label>
+              <input type="range" id="ftItems" min="1" max="20" step="1" value="2" />
+              <div class="fraud-range-labels">
+                <span id="ftItemsVal">2</span>
+                <span>20</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ftMaxQty">Max Qty per Item</label>
+              <input type="range" id="ftMaxQty" min="1" max="20" step="1" value="2" />
+              <div class="fraud-range-labels">
+                <span id="ftMaxQtyVal">2</span>
+                <span>20</span>
+              </div>
+            </div>
           </div>
-          <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap;">
-            <button id="ftPresetNormal" class="btn btn-secondary btn-sm">Normal Order</button>
-            <button id="ftPresetSuspicious" class="btn btn-secondary btn-sm">Suspicious Order</button>
-            <button id="ftPresetExtreme" class="btn btn-danger btn-sm">Extreme Anomaly</button>
+          <div class="fraud-checkboxes">
+            <label class="fraud-checkbox-label"><input type="checkbox" id="ftNewUser" /> New user</label>
+            <label class="fraud-checkbox-label"><input type="checkbox" id="ftReferral" /> Has referral code</label>
+            <label class="fraud-checkbox-label"><input type="checkbox" id="ftRealisticPhone" checked /> Realistic phone pattern</label>
+            <label class="fraud-checkbox-label"><input type="checkbox" id="ftNotesProvided" checked /> Delivery notes provided</label>
+            <label class="fraud-checkbox-label"><input type="checkbox" id="ftAddrDetailed" checked /> Detailed address</label>
+          </div>
+          <div class="fraud-presets">
+            <button id="ftPresetNormal" class="btn btn-secondary btn-sm btn-preset-normal">Normal Order</button>
+            <button id="ftPresetSuspicious" class="btn btn-secondary btn-sm btn-preset-suspicious">Suspicious Order</button>
+            <button id="ftPresetExtreme" class="btn btn-secondary btn-sm btn-preset-extreme">Extreme Anomaly</button>
           </div>
           <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--text-muted);">Sliders above feed into the same Isolation Forest model used at checkout. Score = anomaly probability.</p>
         </div>
+
+        <div class="admin-section fraud-analytics">
+          <h3><i data-lucide="bar-chart-3" class="icon-sm"></i> Fraud Analytics</h3>
+          <div class="fraud-analytics-grid">
+            <div class="fraud-stat-card">
+              <div class="fraud-stat-label">Total Orders</div>
+              <div class="fraud-stat-value" id="faTotal">0</div>
+            </div>
+            <div class="fraud-stat-card flagged">
+              <div class="fraud-stat-label">Flagged</div>
+              <div class="fraud-stat-value" id="faFlagged">0</div>
+            </div>
+            <div class="fraud-stat-card clean">
+              <div class="fraud-stat-label">Clean</div>
+              <div class="fraud-stat-value" id="faClean">0</div>
+            </div>
+            <div class="fraud-stat-card">
+              <div class="fraud-stat-label">Avg Score</div>
+              <div class="fraud-stat-value" id="faAvgScore">0.000</div>
+            </div>
+          </div>
+          <div class="fraud-analytics-row">
+            <div class="fraud-analytics-chart-box">
+              <div class="fraud-analytics-chart-title">Flagged Trend (14 days)</div>
+              <canvas id="faTrendChart" width="400" height="160"></canvas>
+            </div>
+            <div class="fraud-analytics-chart-box">
+              <div class="fraud-analytics-chart-title">Score Distribution</div>
+              <canvas id="faDistChart" width="400" height="160"></canvas>
+            </div>
+          </div>
+          <div class="fraud-analytics-row">
+            <div class="fraud-analytics-chart-box">
+              <div class="fraud-analytics-chart-title">Top Fraud Patterns</div>
+              <div id="faPatterns" class="fraud-patterns-list"><em>No flagged data yet</em></div>
+            </div>
+            <div class="fraud-analytics-chart-box">
+              <div class="fraud-analytics-chart-title">Fraud Status Breakdown</div>
+              <div id="faStatusBreakdown" class="fraud-patterns-list"><em>No data yet</em></div>
+            </div>
+          </div>
+        </div>
+
         <div class="admin-section">
-          <h3>Fraud Analysis <span id="faStatusBreakdown"></span></h3>
-          <div class="fraud-stats" id="fraudStats">
-            <div class="fraud-stat"><div class="fraud-stat-value" id="faTotal">0</div><div class="fraud-stat-label">Total flagged</div></div>
-            <div class="fraud-stat"><div class="fraud-stat-value" id="faVerified">0</div><div class="fraud-stat-label">Identity verified</div></div>
-            <div class="fraud-stat"><div class="fraud-stat-value" id="faCancelled">0</div><div class="fraud-stat-label">Cancelled</div></div>
-            <div class="fraud-stat"><div class="fraud-stat-value" id="faThreshold">0.50</div><div class="fraud-stat-label">Threshold <button id="fraudRefreshBtn" class="btn btn-secondary btn-sm" style="margin-left:0.5rem;"><i data-lucide="refresh-cw" class="icon-xs"></i> Retrain</button></div></div>
+          <div class="fraud-table-header">
+            <button id="fraudRefreshBtn" class="btn btn-secondary btn-sm"><i data-lucide="refresh-cw" class="icon-sm"></i> Refresh</button>
+            <span id="fraudStats" class="fraud-stats-text"></span>
           </div>
-          <p id="fraudEmpty" class="fraud-empty">No flagged orders yet.</p>
-          <div class="fraud-two-col">
-            <div><h4>Score trend (last 30)</h4><div style="height:200px;"><canvas id="faTrendChart"></canvas></div></div>
-            <div><h4>Feature distribution</h4><div style="height:200px;"><canvas id="faDistChart"></canvas></div></div>
+          <div class="fraud-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Score</th>
+                  <th>Flag</th>
+                  <th>Items</th>
+                  <th>Chain</th>
+                  <th>Fraud Status</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fraudTable"></tbody>
+            </table>
           </div>
-          <h4 style="margin-top:1.5rem;">Flagged orders</h4>
-          <table class="data-table"><thead><tr><th>Order ID</th><th>Score</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="fraudTable"></tbody></table>
-          <div style="margin-top:0.75rem;">
-            <button id="fraudRetrainBtn" class="btn btn-secondary btn-sm"><i data-lucide="refresh-cw" class="icon-xs"></i> Retrain model</button>
-            <span style="margin-left:0.5rem;font-size:0.8rem;color:var(--text-muted);">Threshold: <strong id="fraudThresholdDisplay">0.50</strong></span>
+          <div class="fraud-empty" id="fraudEmpty" style="display:none;">
+            <i data-lucide="shield-check" class="icon-2xl" style="color:var(--success);"></i>
+            <p style="margin-top:0.75rem;">No flagged orders — all clear.</p>
           </div>
         </div>
       </section>

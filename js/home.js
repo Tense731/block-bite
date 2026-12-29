@@ -128,7 +128,24 @@ function initStatsCounter() {
 // ---------- Scroll reveal for cards ----------
 function initScrollReveal() {
   const items = document.querySelectorAll('.feature-card, .food-card, .category-card, .testimonial-card');
-  items.forEach(el => el.classList.add('reveal-on-scroll'));
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+  const vh = window.innerHeight || 900;
+  items.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 1.15) {
+      el.classList.add('revealed');
+    } else {
+      el.classList.add('reveal-on-scroll');
+    }
+  });
+  const pending = document.querySelectorAll('.reveal-on-scroll:not(.revealed)');
+  if (!pending.length || typeof IntersectionObserver === 'undefined') {
+    pending.forEach(el => el.classList.add('revealed'));
+    return;
+  }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -136,8 +153,8 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
-  items.forEach(i => observer.observe(i));
+  }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
+  pending.forEach(i => observer.observe(i));
 }
 
 // ---------- Recommended for you (personalised based on past orders) ----------

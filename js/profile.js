@@ -343,7 +343,7 @@ async function loadAddresses() {
     return;
   }
   wrap.innerHTML = `
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:0.75rem;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap:0.75rem;">
       ${list.map(a => `
         <div style="border:1px solid var(--border); border-radius:10px; padding:0.85rem; background:var(--card); position:relative;">
           ${a.isDefault ? '<div style="position:absolute; top:0.5rem; right:0.5rem; font-size:0.7rem; padding:2px 8px; border-radius:999px; background:var(--primary); color:#fff;">DEFAULT</div>' : ''}
@@ -436,7 +436,10 @@ function attachHandlers(user) {
       showToast('Profile updated successfully');
       // Update header without full reload
       document.querySelector('.profile-meta h2').lastChild.textContent = ' ' + name;
-      document.querySelector('.profile-avatar').textContent = getInitials(name);
+      const avatarEl = document.querySelector('.profile-avatar');
+      if (avatarEl && !avatarEl.querySelector('img')) {
+        avatarEl.innerHTML = `${getInitials(name)}<span class="avatar-camera"><i data-lucide="camera" class="icon-sm"></i></span>`;
+      }
     } catch (err) {
       showToast('Failed to update profile: ' + err.message, 'error');
     } finally {
@@ -546,7 +549,7 @@ async function loadAddressesTab() {
     </div>`;
   const wrap = document.getElementById('addressesListTab');
   wrap.innerHTML = `
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:0.75rem;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap:0.75rem;">
       ${list.map(a => `
         <div style="border:1px solid var(--border); border-radius:10px; padding:0.85rem; background:var(--card); position:relative;">
           ${a.isDefault ? '<div style="position:absolute; top:0.5rem; right:0.5rem; font-size:0.7rem; padding:2px 8px; border-radius:999px; background:var(--primary); color:#fff;">DEFAULT</div>' : ''}

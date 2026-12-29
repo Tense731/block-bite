@@ -29,13 +29,15 @@
         <i data-lucide="search" class="icon-sm search-icon"></i>
         <input type="text" id="searchInput" class="search-box" placeholder="Search meals..." />
       </div>
-      <select id="categoryFilter" class="filter-select"></select>
-      <select id="sortFilter" class="filter-select">
-        <option value="default">Sort by</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-        <option value="name">Name (A-Z)</option>
-      </select>
+      <div class="menu-filters">
+        <select id="categoryFilter" class="filter-select" aria-label="Filter by category"></select>
+        <select id="sortFilter" class="filter-select" aria-label="Sort meals">
+          <option value="default">Sort by</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
     </div>
 
     <div id="menuGrid" class="menu-grid"></div>

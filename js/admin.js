@@ -1259,15 +1259,20 @@ function renderFraudAnalytics() {
     ctx.fillRect(0, 0, W, H);
 
     // Grid lines
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    const rootStyle = getComputedStyle(document.documentElement);
+    const mutedColor = rootStyle.getPropertyValue('--text-muted').trim() || '#a0a0b8';
+    const borderColor = rootStyle.getPropertyValue('--border').trim() || 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = borderColor;
+    ctx.globalAlpha = 0.35;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + (chartH / 4) * i;
       ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
     }
+    ctx.globalAlpha = 1;
 
     // Bars
-    const barColor = getComputedStyle(document.documentElement).getPropertyValue('--danger').trim() || '#ff4757';
+    const barColor = rootStyle.getPropertyValue('--danger').trim() || '#ff4757';
     days.forEach((d, i) => {
       const x = pad.left + (chartW / days.length) * i + (chartW / days.length - barW) / 2;
       const barH = chartH * (d.count / maxCount);
@@ -1280,7 +1285,7 @@ function renderFraudAnalytics() {
 
       // Label
       if (i % 2 === 0 || days.length <= 10) {
-        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.fillStyle = mutedColor;
         ctx.font = '8px monospace';
         ctx.textAlign = 'center';
         ctx.fillText(d.label, x + barW / 2, H - 4);
@@ -1322,24 +1327,32 @@ function renderFraudAnalytics() {
     ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--card').trim() || '#1a1a2e';
     ctx.fillRect(0, 0, W, H);
 
+    const distStyle = getComputedStyle(document.documentElement);
+    const distText = distStyle.getPropertyValue('--text').trim() || '#ffffff';
+    const distMuted = distStyle.getPropertyValue('--text-muted').trim() || '#a0a0b8';
+    const resolveColor = (c) => {
+      const m = c.match(/^var\((--[^)]+)\)$/);
+      return m ? (distStyle.getPropertyValue(m[1]).trim() || '#2ed573') : c;
+    };
+
     dist.forEach((d, i) => {
       const gap = (chartW - dist.length * barW) / (dist.length + 1);
       const x = pad.left + gap + i * (barW + gap);
       const barH = chartH * (d.count / maxDist);
       const y = pad.top + chartH - barH;
 
-      const color = getComputedStyle(document.documentElement).getPropertyValue(d.color.split('(')[0].trim() || '--success').trim() || '#2ed573';
-      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      const color = resolveColor(d.color);
+      ctx.fillStyle = 'rgba(128,128,160,0.12)';
       ctx.fillRect(x, pad.top, barW, chartH);
-      ctx.fillStyle = color || '#2ed573';
+      ctx.fillStyle = color;
       ctx.fillRect(x, y, barW, Math.max(2, barH));
 
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.fillStyle = distText;
       ctx.font = 'bold 10px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(d.count, x + barW / 2, y - 4);
+      ctx.fillText(d.count, x + barW / 2, Math.max(pad.top + 10, y - 4));
 
-      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.fillStyle = distMuted;
       ctx.font = '8px sans-serif';
       ctx.fillText(d.label, x + barW / 2, H - 4);
     });

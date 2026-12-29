@@ -24,9 +24,10 @@ const Theme = {
   set(value) {
     document.documentElement.setAttribute('data-theme', value);
     try { localStorage.setItem('bb_theme', value); } catch {}
-    // Update toggle icon if rendered
-    const btn = document.querySelector('.theme-toggle');
-    if (btn) btn.innerHTML = `<i data-lucide="${value === 'light' ? 'moon' : 'sun'}"></i>`;
+    // Update all theme toggle icons (desktop + mobile)
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.innerHTML = `<i data-lucide="${value === 'light' ? 'moon' : 'sun'}" class="icon-md"></i>`;
+    });
     if (typeof renderIcons === 'function') renderIcons();
   },
   toggle() {
@@ -481,20 +482,21 @@ function toggleNotifyDropdown() {
       if (!dropdown.contains(e.target) && e.target !== bell && e.target !== bellMobile && !bell?.contains(e.target) && !bellMobile?.contains(e.target)) {
         dropdown.remove();
         document.removeEventListener('click', clickOutside);
+      }
+    };
+    document.addEventListener('click', clickOutside);
+  }, 0);
 }
-};
 
 /* ─── Global Scroll Effects ─── */
 document.addEventListener('DOMContentLoaded', function() {
-  /* Navbar scroll shadow */
   var nav = document.getElementById('navbar');
   if (nav) {
     window.addEventListener('scroll', function() {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
+      nav.classList.toggle('scrolled', window.scrollY > 24);
     }, { passive: true });
   }
 
-  /* Scroll reveal animations */
   var revealObserver = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
       if (entry.isIntersecting) {
@@ -508,9 +510,6 @@ document.addEventListener('DOMContentLoaded', function() {
     revealObserver.observe(el);
   });
 });
-    document.addEventListener('click', clickOutside);
-  }, 0);
-}
 
 // ---------- Mobile nav toggle + active link ----------
 let _navClickHandler = null;
@@ -557,26 +556,46 @@ function initNav() {
     });
   }
 
-  // Inject theme toggle into nav (once per page)
+  // Inject theme toggle into nav (desktop in nav-links + mobile in navbar top bar)
   const navLinks = document.querySelector('.nav-links');
   const navAuth  = document.getElementById('navAuth');
+  const navbar   = document.querySelector('.navbar');
+  const isLight  = Theme.get() === 'light';
+  const themeIcon = isLight ? 'moon' : 'sun';
+
   if (navLinks && !navLinks.querySelector('.theme-toggle')) {
     const themeLi = document.createElement('li');
-    themeLi.style.display = 'inline-flex';
-    themeLi.style.alignItems = 'center';
-    const isLight = Theme.get() === 'light';
+    themeLi.className = 'nav-theme-desktop';
     themeLi.innerHTML = `
       <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light / dark">
-        <i data-lucide="${isLight ? 'moon' : 'sun'}"></i>
+        <i data-lucide="${themeIcon}" class="icon-md"></i>
       </button>`;
     if (navAuth) navLinks.insertBefore(themeLi, navAuth);
     else navLinks.appendChild(themeLi);
     themeLi.querySelector('.theme-toggle').addEventListener('click', () => Theme.toggle());
   }
 
-  const current = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    if (a.getAttribute('href') === current) a.classList.add('active');
+  if (navbar && !navbar.querySelector('.theme-toggle-mobile')) {
+    const mobileThemeBtn = document.createElement('button');
+    mobileThemeBtn.type = 'button';
+    mobileThemeBtn.className = 'theme-toggle theme-toggle-mobile';
+    mobileThemeBtn.setAttribute('aria-label', 'Toggle theme');
+    mobileThemeBtn.setAttribute('title', 'Toggle light / dark');
+    mobileThemeBtn.innerHTML = `<i data-lucide="${themeIcon}" class="icon-md"></i>`;
+    mobileThemeBtn.addEventListener('click', () => Theme.toggle());
+    const menuToggle = navbar.querySelector('.menu-toggle');
+    if (menuToggle) navbar.insertBefore(mobileThemeBtn, menuToggle);
+    else navbar.appendChild(mobileThemeBtn);
+  }
+
+  const normalizePage = (href) => {
+    const clean = (href || '').split('?')[0].split('#')[0].replace(/^\/+/, '').replace(/\.html$/, '');
+    return clean === '' || clean === 'index' ? 'index' : clean;
+  };
+  const current = normalizePage(window.location.pathname.split('/').pop());
+  document.querySelectorAll('.nav-links a:not(.btn)').forEach(a => {
+    if (normalizePage(a.getAttribute('href')) === current) a.classList.add('active');
+    else a.classList.remove('active');
   });
   Cart.updateBadge();
   updateNavAuth();

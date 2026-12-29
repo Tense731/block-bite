@@ -24,21 +24,26 @@
     <div class="auth-card">
       <i data-lucide="log-in" class="icon-xl" style="color:var(--primary);display:block;margin:0 auto 1rem;"></i>
       <h2>Welcome Back</h2>
-      <p class="subtitle">Sign in to your blockbite account</p>
+      <p class="subtitle">Sign in to your BlockBite account</p>
       <form id="loginForm">
         <div class="form-group">
           <label for="email">Email</label>
           <input type="email" id="email" class="form-control" placeholder="Enter your email" required />
         </div>
         <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+          <div class="form-row-spread">
+            <label for="password" style="margin-bottom:0;">Password</label>
+            <a href="#" id="forgotLink" class="forgot-link" style="margin-top:0;">Forgot Password?</a>
+          </div>
+          <div class="password-wrapper" style="margin-top:0.5rem;">
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+            <button type="button" class="password-toggle" aria-label="Show password">
+              <i data-lucide="eye" class="icon-sm"></i>
+            </button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Sign In</button>
         <div id="loginError" class="error-msg"></div>
-        <div class="form-row-spread">
-          <a href="#" id="forgotLink" class="forgot-link">Forgot Password?</a>
-        </div>
         <div class="auth-footer">Don't have an account? <a href="register.html">Create one</a></div>
       </form>
       <hr style="border-color:var(--border);margin:1.5rem 0;" />
@@ -58,8 +63,10 @@
           <label for="forgotEmail">Email</label>
           <input type="email" id="forgotEmail" class="form-control" placeholder="Your email address" required />
         </div>
-        <button type="submit" class="btn btn-primary btn-block" id="forgotSubmit">Send Reset Link</button>
-        <button type="button" class="btn btn-secondary btn-block" id="forgotCancel">Cancel</button>
+        <div class="modal-actions modal-actions-stack">
+          <button type="button" class="btn btn-primary btn-block" id="forgotSubmit"><i data-lucide="mail" class="icon-sm"></i> Send Reset Link</button>
+          <button type="button" class="btn btn-secondary btn-block" id="forgotCancel">Cancel</button>
+        </div>
         <div id="forgotMsg" class="error-msg"></div>
       </form>
     </div>

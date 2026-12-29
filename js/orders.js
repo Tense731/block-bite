@@ -131,7 +131,7 @@ function maybeShowNotifyBanner() {
 
   const banner = document.createElement('div');
   banner.id = 'notifyBanner';
-  banner.style.cssText = 'background:var(--card);border:1px solid var(--border);padding:0.75rem 1rem;border-radius:10px;margin-bottom:1rem;display:flex;gap:0.75rem;align-items:center;';
+  banner.style.cssText = 'background:var(--card);border:1px solid var(--border);padding:0.85rem 1rem;border-radius:10px;margin-bottom:1rem;display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;';
   banner.innerHTML = `
     <i data-lucide="bell" class="icon-md" style="color:var(--primary);"></i>
     <div style="flex:1;">

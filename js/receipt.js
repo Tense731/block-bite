@@ -103,25 +103,27 @@ function renderReceipt(order) {
 
       <!-- Items -->
       <h4 class="receipt-section-title"><i data-lucide="utensils" class="icon-sm"></i> Order Items</h4>
-      <table class="receipt-items-table">
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th style="text-align:center;">Qty</th>
-            <th style="text-align:right;">Price</th>
-            <th style="text-align:right;">Subtotal</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${(order.items || []).map(i => `
+      <div class="table-responsive">
+        <table class="receipt-items-table">
+          <thead>
             <tr>
-              <td>${esc(i.name)}</td>
-              <td style="text-align:center;">${i.qty}</td>
-              <td style="text-align:right;">${formatNaira(i.price)}</td>
-              <td style="text-align:right;">${formatNaira(i.price * i.qty)}</td>
-            </tr>`).join('')}
-        </tbody>
-      </table>
+              <th>Item</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Price</th>
+              <th style="text-align:right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(order.items || []).map(i => `
+              <tr>
+                <td>${esc(i.name)}</td>
+                <td style="text-align:center;">${i.qty}</td>
+                <td style="text-align:right;">${formatNaira(i.price)}</td>
+                <td style="text-align:right;">${formatNaira(i.price * i.qty)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
 
       <!-- Totals -->
       <div class="receipt-totals">
@@ -199,12 +201,14 @@ function renderReceipt(order) {
     </div>`;
 
   // Hook up explorer button if there's a tx
-  if (order.txHash) {
+  if (order.txHash && etherscanBtn) {
     etherscanBtn.href = explorerTxUrl(chainKey, order.txHash);
     etherscanBtn.style.display = 'inline-flex';
     const label = document.getElementById('etherscanBtnLabel');
     if (label) label.textContent = `View on ${net.explorer.replace(/^https?:\/\//, '')}`;
   }
+
+  renderIcons();
 
   // Mount the order chat once we know who the order belongs to
   mountOrderChat(order);

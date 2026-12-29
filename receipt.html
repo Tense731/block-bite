@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Receipt — BlockBite</title>
   <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
-  <nav class="navbar" id="navbar">
+  <nav class="navbar no-print" id="navbar">
     <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
     <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
     <ul class="nav-links">
@@ -20,15 +21,59 @@
     </ul>
   </nav>
 
-  <div class="container">
-    <h1 class="page-title">Payment Receipt</h1>
-    <p class="page-subtitle">Your transaction is recorded on the blockchain.</p>
-    <div class="receipt-container">
-      <div class="receipt-card" id="receiptBody"></div>
+  <div class="container receipt-container">
+    <h1 class="page-title no-print">Payment Receipt</h1>
+    <p class="page-subtitle no-print">Your transaction is recorded on the blockchain.</p>
+    <div class="receipt-actions no-print">
+      <a href="orders.html" class="btn btn-secondary btn-sm">
+        <i data-lucide="arrow-left" class="icon-sm"></i> Back to Orders
+      </a>
+      <div class="receipt-actions-spacer"></div>
+      <button id="printBtn" class="btn btn-secondary btn-sm" type="button">
+        <i data-lucide="printer" class="icon-sm"></i> Print
+      </button>
+      <button id="shareBtn" class="btn btn-secondary btn-sm" type="button">
+        <i data-lucide="share-2" class="icon-sm"></i> Share
+      </button>
+      <a id="etherscanBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display:none;">
+        <i data-lucide="external-link" class="icon-sm"></i> <span id="etherscanBtnLabel">View on Explorer</span>
+      </a>
+    </div>
+
+    <div id="receiptBody"></div>
+
+    <div id="receiptChatWrap" class="no-print" style="display:none; margin-top:1.5rem;"></div>
+
+    <div id="receiptFlexCard" class="receipt-flex-card no-print">
+      <div class="card-header">
+        <div class="brand">
+          <i data-lucide="utensils-crossed"></i> BlockBite
+        </div>
+        <div class="badge-crypto">
+          <i data-lucide="shield-check"></i> Paid with Crypto
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="order-id">Order #<span id="flexOrderId"></span></div>
+        <div class="items-list" id="flexItems"></div>
+        <div class="divider"></div>
+        <div class="total-row">
+          <span class="label">Total</span>
+          <span class="amount" id="flexTotal">&#8358;0</span>
+        </div>
+        <div class="crypto-row">
+          <span class="crypto-amount" id="flexCrypto">0 ETH</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="tx-hash" id="flexTxHash">Tx: 0x...</div>
+        <div class="network" id="flexNetwork">Ethereum Sepolia</div>
+        <div class="watermark">blockbite.app</div>
+      </div>
     </div>
   </div>
 
-  <footer class="footer">
+  <footer class="footer no-print">
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
